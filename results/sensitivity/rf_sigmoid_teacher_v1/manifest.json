@@ -1,0 +1,9 @@
+{
+  "assignments_all.npz": "14b5a12cb540129732f1b66ebd6b7034db260382cc598b72b303f91b1efcf128",
+  "assignments_test.npz": "8fd3bcf34fa371d5455950be4b8521424acb58c5a0e013b5c6745678f3753b7c",
+  "effect_scores.npz": "2a458ffb98f1471dfe1a8a51b98d6170908decfcb6aca66769a7984be29a27f6",
+  "metadata.json": "798ff7059657f6f1dce9ebc3ff1ef9729eff3ee6194e9e46d29b06f09a6252ff",
+  "plans.csv": "89571fb7ac4f112deb81d74a83a1153ab6208db547d688ff9947f5a550a747fe",
+  "population.csv": "56ccf43f1e19b8d9154a2bb9a1ec7dd8cd366d535b185bea216d509d3509a364",
+  "summary.csv": "ba61544aad4f5d7857a48211bf8935f994c4321fb5ed98ac88ca703c3ae86d0b"
+}

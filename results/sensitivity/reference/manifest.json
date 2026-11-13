@@ -1,0 +1,289 @@
+{
+  "status": "COMPLETED",
+  "scope": "all",
+  "population": 10000,
+  "run_id": "reference",
+  "plans": 1848,
+  "effect_rows": 55440,
+  "scenarios": 56,
+  "config": {
+    "protocol_version": "sensitivity_v1",
+    "timezone": "Asia/Saigon",
+    "scope": "all",
+    "population_size": 10000,
+    "threshold_filter": false,
+    "data_sha256_expected": "3996cd1fa372e0db0cd9c0ebac35bbd4e8e3c65fb942bb010c826e7b1eeef0a0",
+    "model_path": "models/xgboost_calibrated_pipeline.joblib",
+    "threshold_path": "models/optimal_threshold.joblib",
+    "threshold_expected": 0.45861017608656446,
+    "fit_or_retrain": false,
+    "split": {
+      "seed": 42,
+      "stratified": true,
+      "sizes": [
+        7000,
+        1500,
+        1500
+      ]
+    },
+    "row_order": "original_csv_order",
+    "row_keys": [
+      "OriginalIndex",
+      "CustomerId"
+    ],
+    "value": {
+      "features": [
+        "Balance",
+        "NumOfProducts",
+        "IsActiveMember",
+        "Tenure"
+      ],
+      "normalization_fit_scope": "train_only",
+      "normalization": "minmax_clip_0_1",
+      "constant_train_column": "map_all_to_zero",
+      "scale": 100,
+      "reference_weight_id": "W0",
+      "weights": {
+        "W0": [
+          0.5,
+          0.2,
+          0.2,
+          0.1
+        ],
+        "W1": [
+          0.6,
+          0.16,
+          0.16,
+          0.08
+        ],
+        "W2": [
+          0.4,
+          0.24,
+          0.24,
+          0.12
+        ],
+        "W3": [
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ],
+        "W4": [
+          0.4,
+          0.2,
+          0.3,
+          0.1
+        ],
+        "W5": [
+          0.4,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "W6": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    "budgets_VND": [
+      1000000,
+      2000000,
+      5000000,
+      10000000,
+      20000000,
+      30000000,
+      40000000,
+      50000000
+    ],
+    "weight_stage_budget_VND": 20000000,
+    "stages": [
+      "A_budget_at_W0",
+      "B_weights_at_20m",
+      "C_full_factorial_reuse_A_B"
+    ],
+    "actions": [
+      "Email",
+      "Call",
+      "Voucher"
+    ],
+    "costs_VND": [
+      5000,
+      20000,
+      50000
+    ],
+    "capacities": [
+      10000,
+      100,
+      200
+    ],
+    "max_actions_per_customer": 1,
+    "effect": {
+      "generator": "numpy.random.default_rng",
+      "distribution": "beta",
+      "concentration": 10,
+      "mu": [
+        0.15,
+        0.35,
+        0.65
+      ],
+      "alpha": [
+        1.5,
+        3.5,
+        6.5
+      ],
+      "beta": [
+        8.5,
+        6.5,
+        3.5
+      ],
+      "shape_per_seed": [
+        10000,
+        3
+      ],
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "planning_statistic": "mean_across_30_seeds",
+      "evaluation": "same_30_effect_seeds_for_every_fixed_plan",
+      "std_ddof": 1,
+      "reoptimize_per_effect_seed": false
+    },
+    "strategies": [
+      "ILP",
+      "Heuristic_Ratio",
+      "Highest_Risk",
+      "Random"
+    ],
+    "random_allocation": {
+      "generator": "numpy.random.default_rng",
+      "fresh_generator_separate_from_effect": true,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "permutation_size": 30000,
+      "reuse_pair_order_across_scenarios": true,
+      "evaluation": "full_cross_30_allocation_by_30_effect",
+      "skip_infeasible_pair": true,
+      "skip_nonpositive_gain": true
+    },
+    "solver": {
+      "backend": "scipy.optimize.milp_HiGHS",
+      "presolve": true,
+      "mip_rel_gap": 0.0,
+      "time_limit_seconds": 120,
+      "threads_environment": 1
+    },
+    "tolerances": {
+      "binary_atol": 1e-06,
+      "binary_rtol": 0,
+      "objective_atol": 1e-08,
+      "objective_rtol": 1e-07,
+      "integer_cost_count_tolerance": 0
+    },
+    "expected_design_counts": {
+      "unique_scenarios_A_B": 14,
+      "unique_scenarios_full": 56,
+      "plans_per_scenario": 33,
+      "plans_full": 1848,
+      "ILP_calls_full_before_retry": 56,
+      "effect_score_rows_full": 55440,
+      "strategy_summary_rows_full": 224
+    },
+    "units": {
+      "budget_cost": "VND",
+      "V_objective_reference": "proxy_points",
+      "time": "seconds"
+    },
+    "output_roots_planned": [
+      "results/sensitivity/<experiment_id>",
+      "figures/sensitivity/<experiment_id>"
+    ],
+    "overwrite_existing_benchmarks": false
+  },
+  "config_sha256": "2beb14fb6c4cb9e0e183c10dc640db485f06014bc256afeec3aa6688f42add4e",
+  "model_sha256": "ec9461096968bf68e1faedfe29803b55d49cfa4d6fac8e609977a6717b66cd50",
+  "threshold_sha256": "8cad55092faab01264714840c247ae0bdd16cc1c8d294c8e6251b5550d075856",
+  "data_sha256": "3996cd1fa372e0db0cd9c0ebac35bbd4e8e3c65fb942bb010c826e7b1eeef0a0",
+  "allocation_encoding": "int8: -1=None, 0=Email, 1=Call, 2=Voucher; rows keyed by plan_ids",
+  "csv_schema": "See DataFrame columns; gains/cost reconstructed from population and E tensor",
+  "source_code": "Doan_65131520.ipynb",
+  "fit_or_retrain": false,
+  "outputs_sha256": {
+    "allocations.npz": "4c2546f6436e091ffbf6788d2ca265d121952787c4d10ea2a4f7c02567a7e31f",
+    "attempts.csv": "02e603d1d3abe4171a77e8d1230e01673e777bd4fd239ee26f037b9e1283bcce",
+    "configuration.json": "a3653dc274a661a8f42fcc667fc7a9e93f6a59480703c3c49b61c98072e44110",
+    "effect_samples.npz": "81b3669497fe402e57802373d8640f1bb0d3db4de8ec2007dbee6e5fd8fd9085",
+    "effect_scores.csv": "daed5c9701c95f85c21ff408b1671f4b42163adcb42a3c58bead6a9fd9a386f1",
+    "plan_metrics.csv": "9778fcedce11b174e4a79b74d9167abd3fc206b76f2eadb3d0ee0e7750f7f5db",
+    "plan_metrics_derived.csv": "905b9543e54ffd2d29810303d584b20fb1b5a2e4eb7b7f21dbb3c607e9b09b88",
+    "population_inputs.csv": "97c2459b0283d6ba43a427c35f949625fadbcf6df2d37d0d87e57b5175a4d8a8",
+    "random_pair_orders.npz": "bdf6f7568bde54b5a46013731b04995cbd5769d96c19e632f535c7721d3be93e",
+    "scenarios.csv": "7f06b74a9ebe5983aa7297916b71b0f1149c780ccd46439f61819d8d358b70ca",
+    "solver_solutions.npz": "dc9d80d676486ac0a0684d183a67d676cc700f9fadda11bd9e3c33f4ea3ce781",
+    "split_manifest.csv": "abbfbf97d1c97c83b404735029fdbbd5ec93a500ff5a85c249743eb1ac167e7a",
+    "summary.csv": "0606f6b8d0b93dbdc0933133be622b6233fae50c03fd0403f3611e6dbbaf165f",
+    "test_metrics.csv": "5ac8f76c920724bbbdb994450b8103ca57453ee755b09f113420e6de46bbc090",
+    "test_predictions.csv": "49036a0e141e27602e1611a4397aa915934d251178f2810ae1b0cdb1ab0e28fd"
+  }
+}

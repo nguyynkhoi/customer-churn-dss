@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "revision": "Restored notebook visual outputs",
+  "protected_model_data_reference_hashes_unchanged": 21,
+  "app_py_unchanged": true,
+  "model_threshold_unchanged": true,
+  "notebook_code_cells": 18,
+  "section7_image_outputs": 2,
+  "section8_image_outputs": 9,
+  "EDA_image_outputs": 3,
+  "SHAP_n": 1500,
+  "SHAP_features": 11,
+  "SHAP_max_absolute_additivity_error": 4.76837158203125e-06,
+  "SHAP_output_unit": "log-odds / raw margin",
+  "report_pages": 25,
+  "report_TOC_entries": 41,
+  "report_numeric_tables_unchanged": true,
+  "no_new_fit_or_full_solver_run": true
+}

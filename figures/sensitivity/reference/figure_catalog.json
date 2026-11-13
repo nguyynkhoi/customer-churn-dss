@@ -1,0 +1,353 @@
+[
+  {
+    "id": "F1_budget",
+    "language": "vi",
+    "title": "A. Độ nhạy theo ngân sách tại W0",
+    "description": "So sánh điểm của bốn chiến lược tại tám mức ngân sách; tất cả đều được chấm theo bộ trọng số tham chiếu W0.",
+    "uncertainty": "Dải tô của chiến lược ngẫu nhiên: ±1 độ lệch chuẩn phân bổ trên 30 kế hoạch, không phải khoảng tin cậy.",
+    "units": "điểm đại diện; triệu VNĐ; số khách hàng; phần trăm; giây theo nhãn",
+    "context": "10.000 khách hàng | E trung bình, 30 hạt giống\nChi phí/năng lực cố định | ILP đạt tối ưu 56/56",
+    "costs_VND": [
+      5000,
+      20000,
+      50000
+    ],
+    "capacities": [
+      10000,
+      100,
+      200
+    ],
+    "png_pixels": [
+      3300,
+      2040
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "mode": "RGBA",
+    "width_inches": 11.0,
+    "height_inches": 6.8,
+    "fonts": "DejaVu Sans; PDF TrueType; SVG glyph outlines",
+    "clipping_check": "no visible unclipped text outside figure bounds",
+    "source_data": "source_data/F1_budget.csv",
+    "files": {
+      "F1_budget.png": {
+        "sha256": "4c6be1e8c8af40db54a11b4f8ba4695783affa2814b576f4891c754047825155",
+        "bytes": 366318
+      }
+    }
+  },
+  {
+    "id": "F2_weights",
+    "language": "vi",
+    "title": "B. Độ nhạy theo trọng số tại ngân sách 20 triệu VNĐ",
+    "description": "Đường liền biểu diễn điểm chấm theo W0 để so sánh giữa các bộ trọng số. Đường đứt biểu diễn điểm theo từng bộ trọng số đang xét; do định nghĩa điểm thay đổi, không dùng đường này để xếp hạng giữa các bộ trọng số.",
+    "uncertainty": "Thanh sai số của điểm tham chiếu: ±1 độ lệch chuẩn phân bổ đối với chiến lược ngẫu nhiên; các chiến lược tất định có độ lệch chuẩn phân bổ bằng 0.",
+    "units": "điểm đại diện; triệu VNĐ; số khách hàng; phần trăm; giây theo nhãn",
+    "context": "10.000 khách hàng | E trung bình, 30 hạt giống\nChi phí/năng lực cố định | ILP đạt tối ưu 56/56",
+    "costs_VND": [
+      5000,
+      20000,
+      50000
+    ],
+    "capacities": [
+      10000,
+      100,
+      200
+    ],
+    "png_pixels": [
+      3900,
+      2550
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "mode": "RGBA",
+    "width_inches": 13.0,
+    "height_inches": 8.5,
+    "fonts": "DejaVu Sans; PDF TrueType; SVG glyph outlines",
+    "clipping_check": "no visible unclipped text outside figure bounds",
+    "source_data": "source_data/F2_weights.csv",
+    "files": {
+      "F2_weights.png": {
+        "sha256": "88db73259daad6591f53c1a80673226f5539a5a3db4aa2eecf3f677827184a7d",
+        "bytes": 355445
+      }
+    }
+  },
+  {
+    "id": "F3_stability",
+    "language": "vi",
+    "title": "B. Độ ổn định phân bổ so với W0 tại 20 triệu VNĐ",
+    "description": "So sánh mọi hành động, kể cả không chăm sóc (None). Các kế hoạch ngẫu nhiên được ghép theo cùng hạt giống phân bổ; chỉ số Jaccard đo mức trùng nhau giữa các tập khách hàng được chăm sóc.",
+    "uncertainty": "Không áp dụng",
+    "units": "điểm đại diện; triệu VNĐ; số khách hàng; phần trăm; giây theo nhãn",
+    "context": "10.000 khách hàng | E trung bình, 30 hạt giống\nChi phí/năng lực cố định | ILP đạt tối ưu 56/56",
+    "costs_VND": [
+      5000,
+      20000,
+      50000
+    ],
+    "capacities": [
+      10000,
+      100,
+      200
+    ],
+    "png_pixels": [
+      3900,
+      1950
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "mode": "RGBA",
+    "width_inches": 13.0,
+    "height_inches": 6.5,
+    "fonts": "DejaVu Sans; PDF TrueType; SVG glyph outlines",
+    "clipping_check": "no visible unclipped text outside figure bounds",
+    "source_data": "source_data/F3_stability.csv",
+    "files": {
+      "F3_stability.png": {
+        "sha256": "e3d2400f281a12a7b24baae406885637e518a0244a10b3f95e054617b2030f1f",
+        "bytes": 242353
+      }
+    }
+  },
+  {
+    "id": "F4a_actions",
+    "language": "vi",
+    "title": "A. Cơ cấu hành động chăm sóc tại W0",
+    "description": "Các cột chồng thể hiện số khách hàng theo hành động. Cột của chiến lược ngẫu nhiên là trung bình 30 kế hoạch phân bổ khả thi nên có thể có phần thập phân.",
+    "uncertainty": "Không áp dụng",
+    "units": "điểm đại diện; triệu VNĐ; số khách hàng; phần trăm; giây theo nhãn",
+    "context": "10.000 khách hàng | E trung bình, 30 hạt giống\nChi phí/năng lực cố định | ILP đạt tối ưu 56/56",
+    "costs_VND": [
+      5000,
+      20000,
+      50000
+    ],
+    "capacities": [
+      10000,
+      100,
+      200
+    ],
+    "png_pixels": [
+      3900,
+      2550
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "mode": "RGBA",
+    "width_inches": 13.0,
+    "height_inches": 8.5,
+    "fonts": "DejaVu Sans; PDF TrueType; SVG glyph outlines",
+    "clipping_check": "no visible unclipped text outside figure bounds",
+    "source_data": "source_data/F4a_actions.csv",
+    "files": {
+      "F4a_actions.png": {
+        "sha256": "e708a5608d3361f976eaa07bbd67cb568f3def70839eeaad3d96ff1443f823ea",
+        "bytes": 250644
+      }
+    }
+  },
+  {
+    "id": "F4b_utilization",
+    "language": "vi",
+    "title": "A. Chi tiêu và sử dụng năng lực chăm sóc tại W0",
+    "description": "Các ô biểu diễn riêng chi tiêu, tỷ lệ sử dụng ngân sách và tỷ lệ sử dụng năng lực gọi điện, phiếu ưu đãi. Điểm đại diện và tiền tệ không được ghép trên trục kép.",
+    "uncertainty": "Không áp dụng",
+    "units": "điểm đại diện; triệu VNĐ; số khách hàng; phần trăm; giây theo nhãn",
+    "context": "10.000 khách hàng | E trung bình, 30 hạt giống\nChi phí/năng lực cố định | ILP đạt tối ưu 56/56",
+    "costs_VND": [
+      5000,
+      20000,
+      50000
+    ],
+    "capacities": [
+      10000,
+      100,
+      200
+    ],
+    "png_pixels": [
+      3900,
+      2550
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "mode": "RGBA",
+    "width_inches": 13.0,
+    "height_inches": 8.5,
+    "fonts": "DejaVu Sans; PDF TrueType; SVG glyph outlines",
+    "clipping_check": "no visible unclipped text outside figure bounds",
+    "source_data": "source_data/F4b_utilization.csv",
+    "files": {
+      "F4b_utilization.png": {
+        "sha256": "252c4199af4bea3158d052045a223b559a6eca01a31c29d9f573b5fbcfc2de8d",
+        "bytes": 422293
+      }
+    }
+  },
+  {
+    "id": "F5a_reference",
+    "language": "vi",
+    "title": "C. Điểm tham chiếu theo trọng số và ngân sách",
+    "description": "Bốn ô chiến lược dùng chung giới hạn thang màu. Giá trị và bộ trọng số có trong bảng dữ liệu nguồn; dữ liệu thiếu, nếu có, được che khỏi bản đồ nhiệt.",
+    "uncertainty": "Không áp dụng",
+    "units": "điểm đại diện; triệu VNĐ; số khách hàng; phần trăm; giây theo nhãn",
+    "context": "10.000 khách hàng | E trung bình, 30 hạt giống\nChi phí/năng lực cố định | ILP đạt tối ưu 56/56",
+    "costs_VND": [
+      5000,
+      20000,
+      50000
+    ],
+    "capacities": [
+      10000,
+      100,
+      200
+    ],
+    "png_pixels": [
+      3900,
+      2700
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "mode": "RGBA",
+    "width_inches": 13.0,
+    "height_inches": 9.0,
+    "fonts": "DejaVu Sans; PDF TrueType; SVG glyph outlines",
+    "clipping_check": "no visible unclipped text outside figure bounds",
+    "source_data": "source_data/F5a_reference.csv",
+    "files": {
+      "F5a_reference.png": {
+        "sha256": "2e1e559a00d74877071010bf3197e5de593249df2736b9e7b4bc89c0702af51c",
+        "bytes": 325452
+      }
+    }
+  },
+  {
+    "id": "F5b_delta",
+    "language": "vi",
+    "title": "C. Chênh lệch điểm tham chiếu so với W0 cùng chiến lược",
+    "description": "Bốn ô chiến lược dùng chung giới hạn thang màu. Giá trị và bộ trọng số có trong bảng dữ liệu nguồn; dữ liệu thiếu, nếu có, được che khỏi bản đồ nhiệt.",
+    "uncertainty": "Không áp dụng",
+    "units": "điểm đại diện; triệu VNĐ; số khách hàng; phần trăm; giây theo nhãn",
+    "context": "10.000 khách hàng | E trung bình, 30 hạt giống\nChi phí/năng lực cố định | ILP đạt tối ưu 56/56",
+    "costs_VND": [
+      5000,
+      20000,
+      50000
+    ],
+    "capacities": [
+      10000,
+      100,
+      200
+    ],
+    "png_pixels": [
+      3900,
+      2700
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "mode": "RGBA",
+    "width_inches": 13.0,
+    "height_inches": 9.0,
+    "fonts": "DejaVu Sans; PDF TrueType; SVG glyph outlines",
+    "clipping_check": "no visible unclipped text outside figure bounds",
+    "source_data": "source_data/F5b_delta.csv",
+    "files": {
+      "F5b_delta.png": {
+        "sha256": "bcbc621e8c4c5eafe51f0fcccbf89413b230c66b75152508ed5259492d5c21b4",
+        "bytes": 316814
+      }
+    }
+  },
+  {
+    "id": "F6_variability",
+    "language": "vi",
+    "title": "A. Hai nguồn biến thiên mô phỏng riêng biệt tại W0",
+    "description": "Bên trái: độ lệch chuẩn do E trên từng kế hoạch cố định, lấy trung bình qua các kế hoạch đối với chiến lược ngẫu nhiên. Bên phải: độ lệch chuẩn điểm của 30 kế hoạch ngẫu nhiên. Biến thiên phân bổ của chiến lược tất định bằng 0 theo thiết kế.",
+    "uncertainty": "Độ lệch chuẩn mẫu dùng ddof=1; không phải bất định thực địa hay khoảng tin cậy, không cộng hai độ lệch chuẩn.",
+    "units": "điểm đại diện; triệu VNĐ; số khách hàng; phần trăm; giây theo nhãn",
+    "context": "10.000 khách hàng | E trung bình, 30 hạt giống\nChi phí/năng lực cố định | ILP đạt tối ưu 56/56",
+    "costs_VND": [
+      5000,
+      20000,
+      50000
+    ],
+    "capacities": [
+      10000,
+      100,
+      200
+    ],
+    "png_pixels": [
+      3900,
+      1950
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "mode": "RGBA",
+    "width_inches": 13.0,
+    "height_inches": 6.5,
+    "fonts": "DejaVu Sans; PDF TrueType; SVG glyph outlines",
+    "clipping_check": "no visible unclipped text outside figure bounds",
+    "source_data": "source_data/F6_variability.csv",
+    "files": {
+      "F6_variability.png": {
+        "sha256": "59571583f7a52fc18d2ad8a6b76350e33b42caf86e7cd8b22ee71c24c936fea0",
+        "bytes": 318463
+      }
+    }
+  },
+  {
+    "id": "F7_solver",
+    "language": "vi",
+    "title": "C. Thời gian giải và khoảng cách tối ưu MIP",
+    "description": "Mỗi ô là một lần giải thực tế, giới hạn 120 giây. Dấu ! chỉ trường hợp chưa có chứng nhận tối ưu; cần đối chiếu bảng trạng thái bộ giải.",
+    "uncertainty": "Không áp dụng",
+    "units": "điểm đại diện; triệu VNĐ; số khách hàng; phần trăm; giây theo nhãn",
+    "context": "10.000 khách hàng | E trung bình, 30 hạt giống\nChi phí/năng lực cố định | ILP đạt tối ưu 56/56",
+    "costs_VND": [
+      5000,
+      20000,
+      50000
+    ],
+    "capacities": [
+      10000,
+      100,
+      200
+    ],
+    "png_pixels": [
+      3900,
+      1950
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "mode": "RGBA",
+    "width_inches": 13.0,
+    "height_inches": 6.5,
+    "fonts": "DejaVu Sans; PDF TrueType; SVG glyph outlines",
+    "clipping_check": "no visible unclipped text outside figure bounds",
+    "source_data": "source_data/F7_solver.csv",
+    "files": {
+      "F7_solver.png": {
+        "sha256": "38812384f46f11d95fa43203101a80aff1f4b5139f42470079d09ec0fae52754",
+        "bytes": 179820
+      }
+    }
+  }
+]

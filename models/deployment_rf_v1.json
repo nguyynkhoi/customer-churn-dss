@@ -1,0 +1,15 @@
+{
+  "version": "rf_sigmoid_teacher_v1",
+  "engine": "RandomForest sigmoid",
+  "model_path": "models/rf_sigmoid_teacher_v1.joblib",
+  "threshold_path": "models/rf_threshold_teacher_v1.joblib",
+  "model_sha256": "690daab80e6fe6d69b6d1da39bf61681cafbb38e5e335bab115f088ecf8dc995",
+  "threshold_sha256": "e9299585c6d5b2c1a1d19f9fa8e4ecc0e7efc0a4d791d0dc3fed58dfed45e2f6",
+  "threshold": 0.2434928578543401,
+  "selection_lock": "results/sensitivity/supplementary/decision_lock.json",
+  "selection_lock_sha256": "627834265003c35b8f70ecdd720c73bf9e6d9d87cdf1952981f3e0febd5a3531",
+  "base_fit": "Train7000",
+  "calibration": "Validation calibration750; selection750 separate",
+  "SHAP": "RF base class1 probability; not sigmoid probability",
+  "legacy": "XGB files and sensitivity/reference remain frozen; E/cost/scope T06-T10 remain XGB"
+}

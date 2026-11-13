@@ -1,0 +1,35 @@
+# Local working context and agent files
+/markdown/
+/.agents/
+/.codex/
+AGENTS.md
+
+# Python environments and caches
+/.venv/
+/venv/
+/env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Editor and temporary files
+/.vscode/
+/.idea/
+*.log
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini

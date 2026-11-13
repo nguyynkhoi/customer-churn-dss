@@ -1,0 +1,515 @@
+{
+  "protocol_version": "teacher_revision_v1",
+  "run_id": "20261111T102406+0700_T01",
+  "locked_at": "2026-11-11T10:27:12.128639+07:00",
+  "status": "PROTOCOL_LOCKED_NOT_EXECUTED",
+  "timezone": "Asia/Saigon",
+  "overwrite_existing": false,
+  "baseline_file": "baseline_hashes.json",
+  "split_manifest": "split_manifest.csv",
+  "data_sha256": "3996cd1fa372e0db0cd9c0ebac35bbd4e8e3c65fb942bb010c826e7b1eeef0a0",
+  "deployed_model_hashes": {
+    "models/optimal_threshold.joblib": "8cad55092faab01264714840c247ae0bdd16cc1c8d294c8e6251b5550d075856",
+    "models/xgboost_calibrated_pipeline.joblib": "ec9461096968bf68e1faedfe29803b55d49cfa4d6fac8e609977a6717b66cd50",
+    "models/xgboost_core_pipeline.joblib": "351ab35971d869875b4f982605950d5a11a3736431776f2f01188f536d369f9f"
+  },
+  "model_comparison": {
+    "variants": [
+      "RF_Base",
+      "RF_Sigmoid",
+      "XGB_Base",
+      "XGB_Sigmoid"
+    ],
+    "fresh_research_fit": true,
+    "restore_historical_RF": false,
+    "hyperparameter_search": false,
+    "parameters": {
+      "RF": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "XGB": {
+        "objective": "binary:logistic",
+        "base_score": null,
+        "booster": null,
+        "callbacks": null,
+        "colsample_bylevel": null,
+        "colsample_bynode": null,
+        "colsample_bytree": null,
+        "device": null,
+        "early_stopping_rounds": null,
+        "enable_categorical": true,
+        "eval_metric": "logloss",
+        "feature_types": null,
+        "feature_weights": null,
+        "gamma": null,
+        "grow_policy": null,
+        "importance_type": null,
+        "interaction_constraints": null,
+        "learning_rate": null,
+        "max_bin": null,
+        "max_cat_threshold": null,
+        "max_cat_to_onehot": null,
+        "max_delta_step": null,
+        "max_depth": null,
+        "max_leaves": null,
+        "min_child_weight": null,
+        "missing": "NaN",
+        "monotone_constraints": null,
+        "multi_strategy": null,
+        "n_estimators": null,
+        "n_jobs": 1,
+        "num_parallel_tree": null,
+        "random_state": 42,
+        "reg_alpha": null,
+        "reg_lambda": null,
+        "sampling_method": null,
+        "scale_pos_weight": 3.908835904628331,
+        "subsample": null,
+        "tree_method": null,
+        "validate_parameters": null,
+        "verbosity": null
+      }
+    },
+    "fit_scope": "train_7000",
+    "calibration_scope": "validation_calibration_750",
+    "selection_scope": "validation_selection_750",
+    "final_scope": "test_1500_after_decision_lock",
+    "preprocessing": {
+      "numeric": [
+        "CreditScore",
+        "Age",
+        "Tenure",
+        "Balance",
+        "NumOfProducts",
+        "EstimatedSalary"
+      ],
+      "numeric_transform": "StandardScaler",
+      "categorical": [
+        "Geography",
+        "Gender"
+      ],
+      "categorical_transform": "OneHotEncoder(drop='first', handle_unknown='ignore')",
+      "remainder": "passthrough",
+      "excluded": [
+        "Exited",
+        "CustomerId",
+        "RowNumber",
+        "Surname"
+      ],
+      "fit_scope": "train_only"
+    },
+    "calibration": "sigmoid; frozen fitted pipeline; ensemble=False",
+    "metrics": [
+      "brier",
+      "log_loss",
+      "roc_auc",
+      "average_precision"
+    ],
+    "calibration_curve_bins": 10,
+    "calibration_curve_strategy": "uniform",
+    "selection_rule": [
+      "minimum Brier",
+      "minimum log_loss if abs(Brier difference)<=1e-6",
+      "maximum AP if abs(log_loss difference)<=1e-6",
+      "lexical variant ID if exact tie"
+    ],
+    "allocation_proxy_is_selection_criterion": false,
+    "threshold_rule": "max F1 on selection subset, candidates from precision_recall_curve excluding final no-threshold point; smallest threshold on tie; freeze before Test",
+    "test_variant_count": 4,
+    "validation_seed": 43,
+    "caveat": "Các số Test lịch sử đã được xem; không tuyên bố Test chưa từng quan sát. Subsplit mới không xóa lịch sử này."
+  },
+  "actions": [
+    "Email",
+    "Call",
+    "Voucher"
+  ],
+  "value": {
+    "features": [
+      "Balance",
+      "NumOfProducts",
+      "IsActiveMember",
+      "Tenure"
+    ],
+    "normalization_fit_scope": "train_only",
+    "normalization": "minmax_clip_0_1",
+    "constant_train_column": "map_all_to_zero",
+    "scale": 100,
+    "reference_weight_id": "W0",
+    "weights": {
+      "W0": [
+        0.5,
+        0.2,
+        0.2,
+        0.1
+      ]
+    }
+  },
+  "costs_VND": {
+    "base": [
+      5000,
+      20000,
+      50000
+    ],
+    "all_down_20": [
+      4000,
+      16000,
+      40000
+    ],
+    "all_up_20": [
+      6000,
+      24000,
+      60000
+    ],
+    "call_up_20": [
+      5000,
+      24000,
+      50000
+    ],
+    "voucher_up_20": [
+      5000,
+      20000,
+      60000
+    ]
+  },
+  "capacity": {
+    "Email": "population_size",
+    "Call": 100,
+    "Voucher": 200
+  },
+  "max_actions_per_customer": 1,
+  "effect": {
+    "generator": "numpy.random.default_rng / PCG64",
+    "concentration": 10,
+    "levels": {
+      "low": [
+        0.075,
+        0.175,
+        0.325
+      ],
+      "medium": [
+        0.15,
+        0.35,
+        0.65
+      ],
+      "high": [
+        0.225,
+        0.525,
+        0.975
+      ]
+    },
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "shape_per_seed": [
+      10000,
+      3
+    ],
+    "row_order": "original_csv_order",
+    "construction": "new generator per level and seed; beta(10*mu, 10*(1-mu), size=(10000,3)); slice only after full draw",
+    "pairing": "same seed and IDs across levels; beta draws are paired pseudorandom streams, not guaranteed monotonic per customer",
+    "mean_E": "arithmetic mean of 30 full draws per level",
+    "std_ddof": 1
+  },
+  "groups": {
+    "calibration": {
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "model_source": "research_4_variants; save hashes before allocation",
+      "population": "selection_750",
+      "budgets_VND": [
+        5000000,
+        20000000
+      ],
+      "strategies": [
+        "ILP"
+      ],
+      "effect": "medium_mean",
+      "costs": "base",
+      "plans": 8,
+      "ilp_calls": 8
+    },
+    "effect": {
+      "tasks": [
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "model_source": "deployed",
+      "model_hashes": {
+        "models/optimal_threshold.joblib": "8cad55092faab01264714840c247ae0bdd16cc1c8d294c8e6251b5550d075856",
+        "models/xgboost_calibrated_pipeline.joblib": "ec9461096968bf68e1faedfe29803b55d49cfa4d6fac8e609977a6717b66cd50",
+        "models/xgboost_core_pipeline.joblib": "351ab35971d869875b4f982605950d5a11a3736431776f2f01188f536d369f9f"
+      },
+      "population": "test_1500",
+      "budget_VND": 20000000,
+      "weights": "W0",
+      "costs": "base",
+      "levels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "strategies": [
+        "ILP",
+        "Heuristic_Ratio",
+        "Highest_Risk",
+        "Random"
+      ],
+      "fixed_mean": {
+        "plans_per_level": 33,
+        "random_seeds": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71
+        ],
+        "plans": 99,
+        "ilp_calls": 3,
+        "cross_effect_scores": 2970
+      },
+      "reoptimized_draw": {
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71
+        ],
+        "random_seed": "effect_seed, separate generator",
+        "plans": 360,
+        "ilp_calls": 90,
+        "own_draw_scores": 360,
+        "mean_E_rescores": 360
+      }
+    },
+    "cost": {
+      "tasks": [
+        "T09"
+      ],
+      "model_source": "deployed",
+      "model_hashes": {
+        "models/optimal_threshold.joblib": "8cad55092faab01264714840c247ae0bdd16cc1c8d294c8e6251b5550d075856",
+        "models/xgboost_calibrated_pipeline.joblib": "ec9461096968bf68e1faedfe29803b55d49cfa4d6fac8e609977a6717b66cd50",
+        "models/xgboost_core_pipeline.joblib": "351ab35971d869875b4f982605950d5a11a3736431776f2f01188f536d369f9f"
+      },
+      "population": "test_1500",
+      "budget_VND": 20000000,
+      "weights": "W0",
+      "effect": "medium_mean",
+      "scenarios": 5,
+      "strategies": [
+        "ILP",
+        "Heuristic_Ratio",
+        "Highest_Risk",
+        "Random"
+      ],
+      "random_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "plans": 165,
+      "ilp_calls": 5
+    },
+    "scope": {
+      "tasks": [
+        "T10",
+        "T12"
+      ],
+      "model_source": "deployed",
+      "model_hashes": {
+        "models/optimal_threshold.joblib": "8cad55092faab01264714840c247ae0bdd16cc1c8d294c8e6251b5550d075856",
+        "models/xgboost_calibrated_pipeline.joblib": "ec9461096968bf68e1faedfe29803b55d49cfa4d6fac8e609977a6717b66cd50",
+        "models/xgboost_core_pipeline.joblib": "351ab35971d869875b4f982605950d5a11a3736431776f2f01188f536d369f9f"
+      },
+      "populations": [
+        "test_1500",
+        "all_10000"
+      ],
+      "budgets_VND": [
+        5000000,
+        20000000
+      ],
+      "branches": [
+        "P>=deployed_threshold",
+        "full_scope"
+      ],
+      "deployed_threshold": 0.45861017608656446,
+      "effect": "medium_mean",
+      "costs": "base",
+      "strategies": [
+        "ILP"
+      ],
+      "plans": 8,
+      "ilp_calls": 8
+    }
+  },
+  "common_allocation_score": {
+    "formula": "Q_y=sum_i,a y_i * V_W0_i * Ebar_medium_i,a * x_i,a",
+    "calibration_scope": "selection_750 only",
+    "description": "Nhãn quan sát làm điểm đối chiếu chung cho 4 P; không dùng làm mục tiêu tối ưu, chọn model hoặc uplift thực tế. Test labels chỉ dùng bảng dự báo cuối ở T05.",
+    "native_objective": "Z_P=sum P_i*V_i*E_i,a*x_i,a; không xếp hạng chất lượng mô hình bằng Z_P khác P",
+    "scope_cost_score": "same deployed P, W0 and medium Ebar; changed costs do not change scoring coefficients"
+  },
+  "solver": {
+    "backend": "scipy.optimize.milp_HiGHS",
+    "presolve": true,
+    "mip_rel_gap": 0.0,
+    "time_limit_seconds": 120,
+    "threads_environment": 1
+  },
+  "tolerances": {
+    "binary_atol": 1e-06,
+    "binary_rtol": 0,
+    "objective_atol": 1e-08,
+    "objective_rtol": 1e-07,
+    "integer_cost_count_tolerance": 0
+  },
+  "expected_counts": {
+    "base_fits": 2,
+    "sigmoid_fits": 2,
+    "validation_prediction_vectors": 4,
+    "test_prediction_vectors": 4,
+    "allocation_plans": 640,
+    "ilp_calls": 114,
+    "non_ilp_plans": 526,
+    "retries": 0,
+    "fault_fixture_calls": "separate; not in research counts"
+  },
+  "failures": "Keep every attempt/status/gap/time/raw x; status 1 feasible incumbent separately, never certified optimum; no silent retry/exclusion. Design change requires versioned amendment before rerun.",
+  "units": {
+    "V_Z_Q": "proxy_points",
+    "costs_budget": "VND",
+    "time": "seconds"
+  }
+}

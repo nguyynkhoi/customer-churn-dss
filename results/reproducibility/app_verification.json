@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "python": "Q:\\DSS\\Doan_65131520\\.venv\\Scripts\\python.exe",
+  "modules_inside_venv": true,
+  "AppTest_initial_dashboard": true,
+  "launcher_health": 200,
+  "stopped_own_server": true,
+  "matrix_status_unchanged": {
+    "PASS": 44,
+    "FAIL": 1,
+    "NOT RUN": 14
+  }
+}

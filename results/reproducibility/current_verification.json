@@ -1,0 +1,19 @@
+{
+    "version":  "rf_sigmoid_v1",
+    "verified_at":  "2026-11-12T02:25:20.0559238+07:00",
+    "current_files_sha256":  {
+                                 "README.md":  "9847696c6466f16b1a6dfc6ea3f29a0751efe0bc24744738bc4e960d4f767cc8",
+                                 "report.docx":  "173a4386ce0ef8ddc4a4df4cc635830fffeaaa5d6259187190f96b2ef4e30f71",
+                                 "Doan_65131520.ipynb":  "ef08b6d8209b49a15a2093c951b36099c22e9c83b24346bff469e4f6e838b120",
+                                 "app.py":  "0fde7d575cd03f0f42c4084f95360b5dfd054ab66a49ae0a986fdb9e9d2dbeb2",
+                                 "requirements.txt":  "175ce1063fdcaf8ba08c2bf66eea68dd6b4501f5cd705f47df98c2271b88055b",
+                                 "models/deployment_rf_v1.json":  "d84c4bf2d06ec67406cfe9e0d8475942ac96b621a1ace35f02633d9716202ef1",
+                                 "models/rf_sigmoid_teacher_v1.joblib":  "690daab80e6fe6d69b6d1da39bf61681cafbb38e5e335bab115f088ecf8dc995",
+                                 "models/rf_threshold_teacher_v1.joblib":  "e9299585c6d5b2c1a1d19f9fa8e4ecc0e7efc0a4d791d0dc3fed58dfed45e2f6",
+                                 "data/Churn_Modelling.csv":  "3996cd1fa372e0db0cd9c0ebac35bbd4e8e3c65fb942bb010c826e7b1eeef0a0",
+                                 "results/system_testing/test_cases.csv":  "8e089fadc0bba7a318312c2ccc84545c7e33bd3a67dad05e49d98e392d53ad05",
+                                 "results/sensitivity/rf_sigmoid_teacher_v1/manifest.json":  "1504805538e1e160478fa03b33c1f6d0b9e07c9a203d9581b55e047cb22e22ab",
+                                 "results/sensitivity/reference/manifest.json":  "be6b8a270db0e9762de331e47d78bc5bf66e27e3b8b528fd321e6f59dda6e3e7",
+                                 "figures/sensitivity/reference/figure_catalog.json":  "6624f63438d61209d93dd4389e163175c3308911b4b02dabb5809906cc13ab29"
+                             }
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "executed_code_cells": 18,
+  "python": "Q:\\DSS\\Doan_65131520\\.venv\\Scripts\\python.exe",
+  "models_unchanged": true,
+  "no_retraining": true,
+  "full_sensitivity_rerun": false,
+  "compact_reference_verified": true,
+  "default_RUN_SHAP": true,
+  "SHAP_Test_customers": 1500,
+  "section7_image_outputs": 2,
+  "section8_image_outputs": 9,
+  "EDA_image_outputs": 3,
+  "execution_errors": 0
+}

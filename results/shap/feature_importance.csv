@@ -1,0 +1,12 @@
+Feature,Mean_Absolute_SHAP
+Age,1.1732314
+NumOfProducts,0.9286447
+IsActiveMember,0.56011176
+Balance,0.4765891
+CreditScore,0.41817456
+EstimatedSalary,0.39890292
+Gender_Male,0.30542624
+Geography_Germany,0.26517212
+Tenure,0.18761699
+Geography_Spain,0.07992748
+HasCrCard,0.06459309

@@ -1,0 +1,6 @@
+Geography,count,sum,mean,group,Gender
+France,5014,810,0.16154766653370561,Geography,
+Germany,2509,814,0.32443204463929853,Geography,
+Spain,2477,413,0.1667339523617279,Geography,
+,4543,1139,0.2507153863086066,Gender,Female
+,5457,898,0.16455928165658787,Gender,Male

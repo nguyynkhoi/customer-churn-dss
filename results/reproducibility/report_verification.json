@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "report_sha256": "268353993947f641da280ee0119daad305634f129f3d3ee498e6280a20cfb368",
+  "pages": 25,
+  "TOC_entries": 41,
+  "tables": 16,
+  "figures": 12,
+  "native_equations": 9,
+  "table_data_and_equations_unchanged": true,
+  "explicit_page_breaks": 2,
+  "updated_topics": [
+    "solver implementation",
+    "fresh virtual environment reproduction",
+    "new Test SHAP additivity"
+  ],
+  "TOC_updated_entries": {
+    "8.2. Giới hạn khi hỗ trợ quyết định": 23
+  },
+  "changed_pages": [
+    2,
+    12,
+    22,
+    23
+  ],
+  "visual_review": "Reviewed changed pages 2,12,22,23; remaining 21 page PNGs are byte-identical to the previously reviewed report."
+}

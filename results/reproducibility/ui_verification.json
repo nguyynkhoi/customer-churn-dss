@@ -1,0 +1,12 @@
+{
+  "all_passed": true,
+  "valid_form_cases": 21,
+  "CSV_cases": 27,
+  "downloaded_template_roundtrip": true,
+  "downloaded_predictions_verified": 4,
+  "resource_UI_variants": 6,
+  "SHAP_error_UI_variants": 2,
+  "SHAP_recovery_RF": true,
+  "model_unchanged": true,
+  "scope": "10 previously pending RF cases; remaining49 retain their own versioned evidence"
+}

@@ -1,0 +1,255 @@
+{
+  "protocol_version": "sensitivity_v1",
+  "timezone": "Asia/Saigon",
+  "scope": "all",
+  "population_size": 10000,
+  "threshold_filter": false,
+  "data_sha256_expected": "3996cd1fa372e0db0cd9c0ebac35bbd4e8e3c65fb942bb010c826e7b1eeef0a0",
+  "model_path": "models/xgboost_calibrated_pipeline.joblib",
+  "threshold_path": "models/optimal_threshold.joblib",
+  "threshold_expected": 0.45861017608656446,
+  "fit_or_retrain": false,
+  "split": {
+    "seed": 42,
+    "stratified": true,
+    "sizes": [
+      7000,
+      1500,
+      1500
+    ]
+  },
+  "row_order": "original_csv_order",
+  "row_keys": [
+    "OriginalIndex",
+    "CustomerId"
+  ],
+  "value": {
+    "features": [
+      "Balance",
+      "NumOfProducts",
+      "IsActiveMember",
+      "Tenure"
+    ],
+    "normalization_fit_scope": "train_only",
+    "normalization": "minmax_clip_0_1",
+    "constant_train_column": "map_all_to_zero",
+    "scale": 100,
+    "reference_weight_id": "W0",
+    "weights": {
+      "W0": [
+        0.5,
+        0.2,
+        0.2,
+        0.1
+      ],
+      "W1": [
+        0.6,
+        0.16,
+        0.16,
+        0.08
+      ],
+      "W2": [
+        0.4,
+        0.24,
+        0.24,
+        0.12
+      ],
+      "W3": [
+        0.4,
+        0.3,
+        0.2,
+        0.1
+      ],
+      "W4": [
+        0.4,
+        0.2,
+        0.3,
+        0.1
+      ],
+      "W5": [
+        0.4,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "W6": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  },
+  "budgets_VND": [
+    1000000,
+    2000000,
+    5000000,
+    10000000,
+    20000000,
+    30000000,
+    40000000,
+    50000000
+  ],
+  "weight_stage_budget_VND": 20000000,
+  "stages": [
+    "A_budget_at_W0",
+    "B_weights_at_20m",
+    "C_full_factorial_reuse_A_B"
+  ],
+  "actions": [
+    "Email",
+    "Call",
+    "Voucher"
+  ],
+  "costs_VND": [
+    5000,
+    20000,
+    50000
+  ],
+  "capacities": [
+    10000,
+    100,
+    200
+  ],
+  "max_actions_per_customer": 1,
+  "effect": {
+    "generator": "numpy.random.default_rng",
+    "distribution": "beta",
+    "concentration": 10,
+    "mu": [
+      0.15,
+      0.35,
+      0.65
+    ],
+    "alpha": [
+      1.5,
+      3.5,
+      6.5
+    ],
+    "beta": [
+      8.5,
+      6.5,
+      3.5
+    ],
+    "shape_per_seed": [
+      10000,
+      3
+    ],
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "planning_statistic": "mean_across_30_seeds",
+    "evaluation": "same_30_effect_seeds_for_every_fixed_plan",
+    "std_ddof": 1,
+    "reoptimize_per_effect_seed": false
+  },
+  "strategies": [
+    "ILP",
+    "Heuristic_Ratio",
+    "Highest_Risk",
+    "Random"
+  ],
+  "random_allocation": {
+    "generator": "numpy.random.default_rng",
+    "fresh_generator_separate_from_effect": true,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "permutation_size": 30000,
+    "reuse_pair_order_across_scenarios": true,
+    "evaluation": "full_cross_30_allocation_by_30_effect",
+    "skip_infeasible_pair": true,
+    "skip_nonpositive_gain": true
+  },
+  "solver": {
+    "backend": "scipy.optimize.milp_HiGHS",
+    "presolve": true,
+    "mip_rel_gap": 0.0,
+    "time_limit_seconds": 120,
+    "threads_environment": 1
+  },
+  "tolerances": {
+    "binary_atol": 1e-06,
+    "binary_rtol": 0,
+    "objective_atol": 1e-08,
+    "objective_rtol": 1e-07,
+    "integer_cost_count_tolerance": 0
+  },
+  "expected_design_counts": {
+    "unique_scenarios_A_B": 14,
+    "unique_scenarios_full": 56,
+    "plans_per_scenario": 33,
+    "plans_full": 1848,
+    "ILP_calls_full_before_retry": 56,
+    "effect_score_rows_full": 55440,
+    "strategy_summary_rows_full": 224
+  },
+  "units": {
+    "budget_cost": "VND",
+    "V_objective_reference": "proxy_points",
+    "time": "seconds"
+  },
+  "output_roots_planned": [
+    "results/sensitivity/<experiment_id>",
+    "figures/sensitivity/<experiment_id>"
+  ],
+  "overwrite_existing_benchmarks": false
+}

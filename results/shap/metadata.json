@@ -1,0 +1,15 @@
+{
+  "n": 1500,
+  "n_features": 11,
+  "scope": "canonical Test",
+  "output_unit": "raw margin / log-odds; not sigmoid probability",
+  "additivity_passed": true,
+  "additivity_rtol": 1e-05,
+  "additivity_atol": 1e-05,
+  "max_absolute_additivity_error": 4.76837158203125e-06,
+  "shap_version": "0.54.1",
+  "model_sha256": "ec9461096968bf68e1faedfe29803b55d49cfa4d6fac8e609977a6717b66cd50",
+  "figure_sha256": "a06945686e6d0499d478177c79cc137dae8a7c2f5c2fbc0c728e070bce10e256",
+  "model_updated": false,
+  "causal_interpretation": false
+}

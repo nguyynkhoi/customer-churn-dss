@@ -1,0 +1,74 @@
+[
+  {
+    "figure": "H01_target",
+    "source": "data/Churn_Modelling.csv; all10,000",
+    "sha256": "4f47c982199364740707ef4d3b77e4912ad3f42650d93c74c169d4cd6204898f",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H02_categories",
+    "source": "data/Churn_Modelling.csv; observational descriptive rates",
+    "sha256": "8653ce83066df8c45d020e960b670b558310ef63021e1126742dd94296c68cda",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H03_correlation",
+    "source": "Raw numeric variables, excluding identifiers; correlation is not causation",
+    "sha256": "198d522fcd4bfaba07d6f87b113c9f89f947194ebea5d154988cebcc51436a89",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H04_budget",
+    "source": "verified summary.csv; W0; Random band ±1 Allocation_STD, not CI",
+    "sha256": "028e021071e8a3ff94845124b3e3b0ee04abfd6803679a89af8bd72d47d35e4e",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H05_weights",
+    "source": "verified summary.csv; B20; denominator=certified W0 ILP reference score",
+    "sha256": "cd4b5accf664f6bada3c91995782e56ccf0de719fd22630ed02a72374ee0ee69",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H06_stability",
+    "source": "verified paired plan comparisons to W0, same B/strategy/allocation seed",
+    "sha256": "5681ed28e3d4c732156ef9c5faac6bb8bb004e3b64f20e5c1c1e32fab17c6d81",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H07_actions",
+    "source": "verified summary.csv; counts; Random bars are 30-plan means",
+    "sha256": "83128135a4d7183545646c44649f58b4369dc94c7291e713ab3d0a3efa8c4e5a",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H08_utilization",
+    "source": "verified summary.csv; budget/capacity/coverage are separate percentages",
+    "sha256": "9e3d0ed110c07d5014f34d8909d48f4de9554bc271e75125be1da02bac3a7984",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H09_reference",
+    "source": "verified summary.csv; shared color scale; delta to W0 same strategy/budget",
+    "sha256": "c482b712e6da0430c84eefb7472218266e6037abe50613d3f465e2a24fc1c9e9",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H10_delta",
+    "source": "verified summary.csv; shared color scale; delta to W0 same strategy/budget",
+    "sha256": "c5ca208fbc513c2b91e4542ba53aa245f885e05a0ae7a0e5f1ff33c47dc04052",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H11_variability",
+    "source": "verified summary.csv; ddof1; Random effect STD averaged over plans; no field CI",
+    "sha256": "c07b03861a8956ba977999a1a597e4f7ebf6e3e734084181038509c7001f0e64",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  },
+  {
+    "figure": "H12_solver",
+    "source": "verified summary.csv; one solve/cell;120s time limit; no repeated-solve timing inference",
+    "sha256": "616444e0b2477f778b62500e9a38f816407d66a65183e1a653bae29b42ca8546",
+    "changes": "Layout, labels and font size only; aggregates from verified summary or descriptive raw data"
+  }
+]
