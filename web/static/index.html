@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn DSS — Dự báo rời bỏ và tối ưu ngân sách chăm sóc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="icon.ico">
+<link rel="stylesheet" href="css/app.css?v=2">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script src="js/app.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Điều hướng chính">
+    <a class="brand" href="#/overview" aria-label="Churn DSS — Tổng quan">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg>
+      </span>
+      <span>Churn DSS</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#/overview" data-page="overview">Tổng quan</a></li>
+      <li><a href="#/predict" data-page="predict">Dự báo rời bỏ</a></li>
+      <li><a href="#/optimize" data-page="optimize">Tối ưu ngân sách</a></li>
+      <li><a href="#/scenarios" data-page="scenarios">So sánh kịch bản</a></li>
+      <li><a href="#/shap" data-page="shap">Giải thích SHAP</a></li>
+    </ul>
+    <span class="chip" title="Random Forest hiệu chuẩn sigmoid (rf_sigmoid_teacher_v1)">RF sigmoid</span>
+    <button class="off-btn" type="button" id="shutdown-btn" title="Tắt máy chủ web trên máy này" aria-label="Tắt web">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg>
+      <span>Tắt web</span>
+    </button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============================ TỔNG QUAN ============================ -->
+<section class="page" id="page-overview" aria-labelledby="h-overview">
+  <div class="page-head">
+    <h1 id="h-overview">Tổng quan khách hàng</h1>
+    <p class="lead">Tỷ lệ rời bỏ theo các nhóm khách hàng trong dữ liệu gốc và chất lượng mô hình trên tập Test độc lập.</p>
+  </div>
+  <div class="kpis" id="ov-kpis" aria-busy="true">
+    <div class="card kpi skeleton"></div><div class="card kpi skeleton"></div>
+    <div class="card kpi skeleton"></div><div class="card kpi skeleton"></div>
+  </div>
+  <div class="grid-2" id="ov-charts">
+    <div class="card chart-card"><h2>Tỷ lệ rời bỏ theo khu vực</h2><div class="chart-box"><canvas id="ch-geo" role="img" aria-label="Tỷ lệ rời bỏ theo khu vực"></canvas></div></div>
+    <div class="card chart-card"><h2>Tỷ lệ rời bỏ theo nhóm tuổi</h2><div class="chart-box"><canvas id="ch-age" role="img" aria-label="Tỷ lệ rời bỏ theo nhóm tuổi"></canvas></div></div>
+    <div class="card chart-card"><h2>Tỷ lệ rời bỏ theo số sản phẩm</h2><div class="chart-box"><canvas id="ch-prod" role="img" aria-label="Tỷ lệ rời bỏ theo số sản phẩm"></canvas></div></div>
+    <div class="card chart-card"><h2>Tỷ lệ rời bỏ theo giới tính</h2><div class="chart-box"><canvas id="ch-gender" role="img" aria-label="Tỷ lệ rời bỏ theo giới tính"></canvas></div></div>
+    <div class="card chart-card span-2"><h2>Tỷ lệ rời bỏ theo mức độ tích cực</h2><div class="chart-box short"><canvas id="ch-active" role="img" aria-label="Tỷ lệ rời bỏ theo mức độ tích cực"></canvas></div></div>
+  </div>
+  <p class="note">Tỷ lệ tính trên 10.000 khách hàng của dữ liệu gốc; là tương quan mô tả, không phải quan hệ nhân quả. ROC-AUC đo trên tập Test 1.500 khách hàng.</p>
+</section>
+
+<!-- ============================ DỰ BÁO ============================ -->
+<section class="page" id="page-predict" aria-labelledby="h-predict" hidden>
+  <div class="page-head">
+    <h1 id="h-predict">Dự báo khách hàng rời bỏ</h1>
+    <p class="lead">Ước tính xác suất rời bỏ bằng Random Forest hiệu chuẩn sigmoid và phân tầng theo ngưỡng đã khóa.</p>
+  </div>
+  <div class="segmented" role="tablist" aria-label="Chế độ dự báo">
+    <button role="tab" type="button" aria-selected="true" data-mode="single">Từng khách hàng</button>
+    <button role="tab" type="button" aria-selected="false" data-mode="batch">Hàng loạt (CSV)</button>
+  </div>
+
+  <div class="grid-pred" id="pred-single">
+    <form class="card form" id="pred-form" novalidate>
+      <h2>Hồ sơ khách hàng</h2>
+      <div class="fields">
+        <label>Điểm tín dụng <small>CreditScore, 300–900</small><input name="CreditScore" type="number" min="300" max="900" step="1" value="650" required></label>
+        <label>Khu vực <small>Geography</small>
+          <select name="Geography"><option>France</option><option>Germany</option><option>Spain</option></select></label>
+        <label>Giới tính <small>Gender</small>
+          <select name="Gender"><option value="Female">Nữ (Female)</option><option value="Male">Nam (Male)</option></select></label>
+        <label>Tuổi <small>Age, 18–100</small><input name="Age" type="number" min="18" max="100" step="1" value="40" required></label>
+        <label>Thâm niên (năm) <small>Tenure, 0–10</small><input name="Tenure" type="number" min="0" max="10" step="1" value="5" required></label>
+        <label>Số dư <small>Balance, 0–1.000.000</small><input name="Balance" type="number" min="0" max="1000000" step="any" value="76000" required></label>
+        <label>Số sản phẩm <small>NumOfProducts, 1–4</small><input name="NumOfProducts" type="number" min="1" max="4" step="1" value="1" required></label>
+        <label>Thẻ tín dụng <small>HasCrCard</small>
+          <select name="HasCrCard"><option value="1">Có</option><option value="0">Không</option></select></label>
+        <label>Thành viên tích cực <small>IsActiveMember</small>
+          <select name="IsActiveMember"><option value="1">Có</option><option value="0">Không</option></select></label>
+        <label>Thu nhập ước tính <small>EstimatedSalary, 0–1.000.000</small><input name="EstimatedSalary" type="number" min="0" max="1000000" step="any" value="100000" required></label>
+      </div>
+      <div class="form-foot">
+        <button class="btn primary" type="submit">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"/></svg>
+          Dự báo
+        </button>
+        <p class="form-msg" role="alert" id="pred-err"></p>
+      </div>
+    </form>
+
+    <div class="card result" id="pred-result" aria-live="polite">
+      <h2>Kết quả</h2>
+      <div class="gauge-wrap">
+        <svg class="gauge" viewBox="0 0 200 116" aria-hidden="true">
+          <path class="g-track" d="M16 104 A84 84 0 0 1 184 104" pathLength="100"/>
+          <path class="g-val" id="g-val" d="M16 104 A84 84 0 0 1 184 104" pathLength="100" stroke-dasharray="0 100"/>
+          <line class="g-tick" id="g-tick" x1="0" y1="0" x2="0" y2="0"/>
+        </svg>
+        <div class="gauge-num"><span id="g-pct">—</span><small>xác suất rời bỏ</small></div>
+      </div>
+      <div class="tier-row"><span class="pill" id="g-tier">Chưa dự báo</span></div>
+      <p class="result-msg" id="g-msg">Nhập hồ sơ và bấm Dự báo.</p>
+      <div class="result-foot">
+        <span>Ngưỡng t = <b id="g-t">—</b></span>
+        <span>Rất cao ≥ <b id="g-vh">—</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="pred-batch" hidden>
+    <div class="card upload">
+      <div>
+        <h2>Tải tệp CSV khách hàng</h2>
+        <p class="muted">Cần đủ 10 cột: CreditScore, Geography, Gender, Age, Tenure, Balance, NumOfProducts, HasCrCard, IsActiveMember, EstimatedSalary (có thể kèm CustomerId duy nhất). Dòng thiếu giá trị sẽ bị loại và cảnh báo.</p>
+      </div>
+      <div class="upload-actions">
+        <a class="btn secondary" href="/api/predict/sample.csv" download>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>
+          Tải CSV mẫu</a>
+        <label class="btn primary file-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V8M6 14l6-6 6 6M4 4h16"/></svg>
+          Chọn tệp CSV<input type="file" accept=".csv,text/csv" id="batch-file"></label>
+      </div>
+    </div>
+    <div id="batch-out" aria-live="polite"></div>
+  </div>
+  <p class="note">Xác suất là đầu ra mô hình, không phải phản ứng với can thiệp. Tầng: An toàn &lt; t ≤ Rủi ro cao &lt; t + (1 − t)/2 ≤ Rủi ro rất cao.</p>
+</section>
+
+<!-- ============================ TỐI ƯU ============================ -->
+<section class="page" id="page-optimize" aria-labelledby="h-optimize" hidden>
+  <div class="page-head">
+    <h1 id="h-optimize">Tối ưu ngân sách chăm sóc</h1>
+    <p class="lead">Phân bổ Email, Call, Voucher bằng ILP (SciPy MILP/HiGHS) trong giới hạn ngân sách và năng lực; mỗi khách hàng tối đa một hành động.</p>
+  </div>
+  <form class="card toolbar" id="opt-form" novalidate>
+    <label class="tb-field">Ngân sách (triệu VNĐ)
+      <input name="budget" type="number" min="0" max="1000000" step="0.001" value="20" required></label>
+    <fieldset class="tb-field"><legend>Phạm vi khách hàng</legend>
+      <div class="segmented small scope-seg">
+        <button type="button" data-scope="test" aria-pressed="true">Tập Test (1.500)</button>
+        <button type="button" data-scope="all" aria-pressed="false">Toàn bộ (10.000)</button>
+      </div></fieldset>
+    <button class="btn primary" type="submit">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+      Tối ưu</button>
+  </form>
+  <div id="opt-out" aria-live="polite"></div>
+  <p class="note">Z và V là điểm proxy theo giả định mô phỏng (V theo Balance/Products/Active/Tenure; E Beta trung bình 30 seed), không phải lợi nhuận hay ROI VNĐ. Chi phí: Email 5.000 · Call 20.000 · Voucher 50.000 VNĐ/KH; Call ≤ 100, Voucher ≤ 200. Phạm vi toàn bộ chứa dự báo in-sample, chỉ dùng mô phỏng.</p>
+</section>
+
+<!-- ============================ KỊCH BẢN ============================ -->
+<section class="page" id="page-scenarios" aria-labelledby="h-scen" hidden>
+  <div class="page-head">
+    <h1 id="h-scen">So sánh kịch bản</h1>
+    <p class="lead">So sánh ILP với Heuristic (gain/chi phí), ưu tiên rủi ro cao nhất và phân bổ ngẫu nhiên tại nhiều mốc ngân sách.</p>
+  </div>
+  <form class="card toolbar" id="scen-form">
+    <fieldset class="tb-field grow"><legend>Mốc ngân sách (triệu VNĐ)</legend>
+      <div class="chips" id="scen-chips"></div></fieldset>
+    <fieldset class="tb-field"><legend>Phạm vi khách hàng</legend>
+      <div class="segmented small scope-seg">
+        <button type="button" data-scope="test" aria-pressed="true">Tập Test (1.500)</button>
+        <button type="button" data-scope="all" aria-pressed="false">Toàn bộ (10.000)</button>
+      </div></fieldset>
+    <button class="btn primary" type="submit">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+      Chạy so sánh</button>
+  </form>
+  <div id="scen-out" aria-live="polite"><div class="card empty">Chọn các mốc ngân sách rồi bấm <b>Chạy so sánh</b>. Phạm vi toàn bộ có thể mất vài chục giây cho lần chạy đầu.</div></div>
+  <p class="note">Z tính bằng điểm proxy. Random: trung bình 30 seed 42–71. Highest Risk: ưu tiên P, sau đó gain của hành động khả thi. Các chiến lược chung chi phí và capacity; xem trạng thái chứng nhận tối ưu trước khi kết luận.</p>
+</section>
+
+<!-- ============================ SHAP ============================ -->
+<section class="page" id="page-shap" aria-labelledby="h-shap" hidden>
+  <div class="page-head">
+    <h1 id="h-shap">Giải thích mô hình (SHAP)</h1>
+    <p class="lead">Mức đóng góp của từng đặc trưng vào xác suất lớp 1 của Random Forest cơ sở, trên 200 khách hàng thuộc tập Test.</p>
+  </div>
+  <div class="card notice" id="shap-disclaimer"></div>
+  <div class="grid-2">
+    <div class="card chart-card"><h2>Tầm quan trọng trung bình |SHAP|</h2><div class="chart-box tall"><canvas id="ch-imp" role="img" aria-label="Tầm quan trọng trung bình SHAP"></canvas></div></div>
+    <div class="card chart-card">
+      <div class="card-head">
+        <h2>Waterfall từng khách hàng</h2>
+        <div class="stepper">
+          <button class="icon-btn" type="button" id="shap-prev" aria-label="Khách hàng trước"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <label class="sr-only" for="shap-pos">Thứ tự khách hàng trong mẫu</label>
+          <input id="shap-pos" type="number" min="0" max="199" value="0">
+          <button class="icon-btn" type="button" id="shap-next" aria-label="Khách hàng sau"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="chart-box tall"><canvas id="ch-wf" role="img" aria-label="Waterfall SHAP của khách hàng đang chọn"></canvas></div>
+      <p class="legend"><span class="sw coral"></span>Tăng nguy cơ <span class="sw teal"></span>Giảm nguy cơ <span class="sw ink"></span>Giá trị nền / đầu ra</p>
+    </div>
+  </div>
+  <div class="card" id="shap-customer"></div>
+  <p class="note">SHAP giải thích xác suất lớp 1 của RF cơ sở, không trực tiếp giải thích xác suất sau sigmoid. Không chứng minh nhân quả.</p>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

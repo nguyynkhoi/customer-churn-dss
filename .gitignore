@@ -33,3 +33,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Web app local artifacts
+web/launcher.log
+*.lnk

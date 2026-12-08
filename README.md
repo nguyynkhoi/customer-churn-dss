@@ -27,9 +27,20 @@ Mở `http://127.0.0.1:8501`, dừng bằng Ctrl+C (hoặc chạy trực tiếp 
 
 CSV cần đủ 10 cột: `CreditScore, Geography, Gender, Age, Tenure, Balance, NumOfProducts, HasCrCard, IsActiveMember, EstimatedSalary`. Có thể kèm CustomerId duy nhất/cột ghi chú; tải mẫu trong app. Dòng thiếu feature được cảnh báo và loại; không còn dòng hợp lệ thì dừng. Numeric sai kiểu, inf/ngoài miền bị chặn. CreditScore 300–900, Age 18–100, Tenure 0–10, Balance/Salary 0–1.000.000, Products 1–4, hai biến nhị phân 0/1; trường nguyên phải nguyên. Category lạ được OHE `ignore` xử lý kỹ thuật, không xác nhận hợp nghiệp vụ.
 
+## Giao diện web HTML (FastAPI)
+
+Ngoài app Streamlit (`app.py`, vẫn giữ nguyên), thư mục `web/` cung cấp giao diện web HTML/CSS/JS thuần với backend FastAPI. `web/core.py` port nguyên logic của `app.py` (kiểm hash model, dự báo, V/E, ILP HiGHS, baseline, SHAP), nên số liệu khớp app Streamlit: W0/B20 Test chi 17,98 triệu cho 1496 khách, Z≈4809,40; all chi 20 triệu cho 1900 khách, Z≈15746,15. Mọi số liệu đọc từ đầu ra của notebook (`data/`, `models/`, `results/`), không chạy lại notebook và không huấn luyện lại.
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install -r web\requirements-web.txt
+& .\.venv\Scripts\python.exe -m uvicorn web.server:app --host 127.0.0.1 --port 8000
+```
+
+Hoặc mở một cú nhấp bằng `.venv\Scripts\pythonw.exe web\launch.pyw` (đặt làm shortcut trên máy cài đặt): không hiện console, tự chọn cổng trống, tự mở trình duyệt, tự tắt khoảng 90 giây sau khi đóng hết tab hoặc khi bấm "Tắt web". Năm trang: Tổng quan, Dự báo rời bỏ, Tối ưu ngân sách, So sánh kịch bản, Giải thích SHAP. Server chỉ nghe 127.0.0.1. Chi tiết tại `web/README.md`.
+
 ## Mô hình và quy tắc
 
-- Dữ liệu `data/Churn_Modelling.csv`: 10.000 dòng/14 cột. CustomerId chỉ để đối chiếu; RowNumber/Surname không là đặc trưng. Chưa xác minh thêm nguồn công khai/phiên bản phát hành dataset.
+- Dữ liệu `data/Churn_Modelling.csv`: 10.000 dòng/14 cột. CustomerId chỉ để đối chiếu; RowNumber/Surname không là đặc trưng. Đây là bộ dữ liệu mô phỏng công khai thường được phân phối trên Kaggle với tên "Churn Modelling" (khách hàng ngân hàng châu Âu); chưa xác minh phiên bản phát hành và giấy phép gốc, cần ghi nguồn khi tái sử dụng.
 - Split phân tầng seed42: Train7000/Validation1500/Test1500. Nghiên cứu mới chia Validation thành calibration750/selection750 seed43. Base fit Train; sigmoid fit calibration; model/ngưỡng chọn trên selection và khóa trước Test. Test đã từng được xem trong lịch sử.
 - Engine `rf_sigmoid_teacher_v1`; artifact `models/rf_sigmoid_teacher_v1.joblib`; ngưỡng `0.2434928578543401`; deployment/hash tại `models/deployment_rf_v1.json`. App kiểm hash/schema trước nạp; artifact/ngưỡng XGB cũ không thay RF.
 - Mức rất cao tại `t+(1-t)/2`. Ngưỡng không lọc population tối ưu: Test1500 hoặc all10000. All có dự báo in-sample, chỉ dùng mô phỏng phân bổ.

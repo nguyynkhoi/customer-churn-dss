@@ -1,0 +1,5 @@
+# Bổ sung cho web app (web/). Các thư viện lõi (pandas, numpy, scipy, scikit-learn, joblib, openpyxl)
+# dùng chung requirements.txt ở thư mục gốc. Phiên bản đã kiểm trong .venv dự án:
+fastapi==0.165.2
+uvicorn==0.54.0
+python-multipart==0.0.33
