@@ -1,0 +1,135 @@
+.stApp:has(.st-key-ledger_workspace) {
+    --ledger-bg: #f1ebe1;
+    --ledger-paper: #fffcf6;
+    --ledger-panel: #f6eee2;
+    --ledger-ink: #322720;
+    --ledger-muted: #68564a;
+    --ledger-accent: #853e29;
+    --ledger-line: #d9cab9;
+    --ledger-serif: "Palatino Linotype", "Times New Roman", serif;
+    background: var(--ledger-bg);
+    color: var(--ledger-ink);
+}
+.stApp:has(.st-key-ledger_workspace) [data-testid="stHeader"] {background: var(--ledger-bg)}
+.stApp:has(.st-key-ledger_workspace) [data-testid="stMainBlockContainer"] {
+    max-width: 1280px;
+    padding: 2.9rem clamp(1rem, 4vw, 3.4rem) 3rem;
+}
+.st-key-ledger_workspace {font-variant-numeric: tabular-nums}
+.st-key-ledger_workspace h1,
+.st-key-ledger_workspace h2,
+.st-key-ledger_workspace h3 {
+    color: var(--ledger-ink);
+    font-family: var(--ledger-serif);
+    font-weight: 400;
+    letter-spacing: -.025em;
+}
+.st-key-ledger_workspace h1 {font-size: clamp(2rem, 4.1vw, 3.25rem); line-height: 1.18}
+.st-key-ledger_workspace h2,
+.st-key-ledger_workspace h3 {font-size: clamp(1.45rem, 2.5vw, 2rem)}
+.st-key-ledger_nav {
+    border-bottom: 1px solid var(--ledger-line);
+    padding-bottom: .4rem;
+}
+.ledger-brand {display: flex; align-items: center; gap: .85rem; min-height: 44px}
+.ledger-brand strong {font: 700 1.55rem var(--ledger-serif); color: var(--ledger-accent)}
+.ledger-brand span {border-left: 1px solid #c3ad98; padding-left: .85rem}
+.st-key-ledger_nav button {color: var(--ledger-muted); min-height: 44px; white-space: nowrap}
+.st-key-ledger_nav button[kind="primary"] {
+    background: transparent;
+    color: var(--ledger-accent);
+    border: 0;
+    border-bottom: 2px solid var(--ledger-accent);
+    border-radius: 0;
+    font-weight: 700;
+}
+.st-key-ledger_report {
+    margin-top: .55rem;
+    padding: clamp(1rem, 2.8vw, 2.25rem);
+    background: var(--ledger-paper);
+    border: 1px solid var(--ledger-line);
+    border-radius: 7px;
+}
+.st-key-ledger_report [data-testid="stCaptionContainer"] {color: var(--ledger-muted)}
+.st-key-ledger_report hr {border-color: var(--ledger-line)}
+.st-key-ledger_report button:focus-visible,
+.st-key-ledger_report input:focus-visible,
+.st-key-ledger_nav button:focus-visible {outline: 2px solid var(--ledger-accent); outline-offset: 2px}
+.st-key-ledger_report button[kind="primary"] {
+    background: var(--ledger-accent);
+    border-color: var(--ledger-accent);
+    color: white;
+}
+.st-key-ledger_scope [data-baseweb="select"] > div {
+    background: var(--ledger-panel);
+    border-color: var(--ledger-line);
+    color: var(--ledger-ink);
+}
+.st-key-ledger_budget {
+    background: var(--ledger-panel);
+    border: 1px solid var(--ledger-line);
+    border-radius: 5px;
+    padding: clamp(1rem, 2vw, 1.6rem);
+}
+.st-key-ledger_budget h3 {margin: 0}
+.st-key-ledger_budget_form [data-testid="stNumberInputContainer"] {
+    background: var(--ledger-paper);
+    border: 1px solid #aa9380;
+    border-radius: 4px;
+}
+.st-key-ledger_budget_form button[kind="primary"] {min-height: 44px; border-radius: 4px}
+.ledger-table-wrap {overflow-x: auto}
+.ledger-table {width: 100%; border-collapse: collapse; color: var(--ledger-ink)}
+.ledger-table thead {background: #f4ece0; color: var(--ledger-muted); font-size: .875rem}
+.ledger-table th, .ledger-table td {padding: 1rem .9rem; text-align: left}
+.ledger-table tbody tr {border-bottom: 1px solid var(--ledger-line)}
+.ledger-table :is(th, td):last-child {text-align: right; white-space: nowrap}
+.ledger-table tbody td:nth-child(2) {color: var(--ledger-muted)}
+.st-key-ledger_channels [data-testid="stDownloadButton"] button {
+    background: var(--ledger-paper);
+    border-color: var(--ledger-accent);
+    color: var(--ledger-accent);
+    min-height: 44px;
+    border-radius: 4px;
+}
+.ledger-summary {margin-top: .3rem; padding-top: 1.1rem; border-top: 1px solid #cdb9a4}
+.ledger-spend-label {color: var(--ledger-muted); font-size: .94rem; font-weight: 650}
+.ledger-amount {color: var(--ledger-accent); font: clamp(2.8rem, 4.8vw, 4rem) var(--ledger-serif)}
+.ledger-amount small {color: var(--ledger-muted); font: 1rem "Segoe UI", sans-serif; white-space: nowrap}
+.ledger-summary progress {
+    width: 100%;
+    height: .5rem;
+    margin: .85rem 0 .55rem;
+    border: 0;
+    border-radius: 3px;
+    background: #e5d7c7;
+    color: var(--ledger-accent);
+}
+.ledger-summary progress::-webkit-progress-bar {background: #e5d7c7; border-radius: 3px}
+.ledger-summary progress::-moz-progress-bar {background: var(--ledger-accent); border-radius: 3px}
+.ledger-summary progress::-webkit-progress-value {background: var(--ledger-accent); border-radius: 3px}
+.ledger-summary-row {display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem .6rem}
+.ledger-summary-row span {color: var(--ledger-muted); font-size: .875rem}
+.ledger-customers {margin-top: .9rem; padding-top: .8rem; border-top: 1px solid var(--ledger-line)}
+.st-key-ledger_workspace .risk-legend {display: flex; flex-wrap: wrap; gap: .7rem 1rem}
+.st-key-ledger_workspace .risk-range {display: inline-flex; align-items: center; gap: .45rem}
+.st-key-ledger_workspace .pill {padding: .2rem .55rem; border-radius: 4px; font-weight: 650; white-space: nowrap}
+.st-key-ledger_workspace .pill-green {color: #355747; background: #e9f1eb}
+.st-key-ledger_workspace .pill-amber {color: #795018; background: #fff0d9}
+.st-key-ledger_workspace .pill-rose {color: #8e392c; background: #fbeae5}
+.st-key-ledger_workspace .table-scroll {overflow: auto; max-height: 520px}
+.st-key-ledger_workspace .decision-table {border-collapse: collapse; width: 100%; white-space: nowrap}
+.st-key-ledger_workspace .decision-table th,
+.st-key-ledger_workspace .decision-table td {padding: .6rem .8rem; border-bottom: 1px solid var(--ledger-line)}
+.st-key-ledger_workspace .decision-table th {background: var(--ledger-panel); text-align: left}
+.st-key-ledger_workspace [data-testid="stExpander"] details {border-color: var(--ledger-line)}
+@media (max-width: 800px) {
+    .st-key-ledger_report > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap;
+    }
+    .st-key-ledger_report > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+        flex: 1 1 100% !important;
+        min-width: 0;
+    }
+    .ledger-table th, .ledger-table td {padding: .7rem .45rem}
+}

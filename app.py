@@ -24,6 +24,21 @@ from scipy import sparse
 from scipy.optimize import Bounds, LinearConstraint, milp
 from sklearn.model_selection import train_test_split
 
+from ui.components import (
+    TIER_HIGH,
+    TIER_SAFE,
+    TIER_VERY_HIGH,
+    apply_theme,
+    metric_card,
+    page_header,
+    remember_page_scroll,
+    risk_legend,
+    risk_result,
+    show_data_card,
+    show_plot,
+    sidebar_navigation,
+)
+
 try:
     import shap
     SHAP_OK = True
@@ -33,7 +48,7 @@ except Exception:  # pragma: no cover
 # ----------------------------------------------------------------------------
 # CẤU HÌNH CHUNG
 # ----------------------------------------------------------------------------
-st.set_page_config(page_title="DSS - Churn & Budget Optimization", page_icon="🏦", layout="wide")
+st.set_page_config(page_title="DSS - Dự báo rời bỏ và tối ưu ngân sách", page_icon="🏦", layout="wide")
 
 _HERE = Path(__file__).resolve().parent
 # Hỗ trợ đặt app.py ở thư mục gốc hoặc trong thư mục app/ (đường dẫn tương đối tới ./data, ./models)
@@ -60,8 +75,6 @@ RANDOM_STATE = 42
 SIMULATION_SEEDS = tuple(range(42, 72))
 ACTION_CAPACITIES = {"Call": 100, "Voucher": 200}
 
-TIER_VERY_HIGH, TIER_HIGH, TIER_SAFE = "Rất cao", "Cao", "An toàn"
-
 # Bảng màu giao diện (đã sửa) (tên biến giữ nguyên để không ảnh hưởng logic/biểu đồ)
 NAVY, SLATE = "#0A192F", "#475569"          # chữ chính / chữ phụ đậm (tương phản cao trên nền sáng)
 EMERALD, ROSE, AMBER = "#10B981", "#EF4444", "#F59E0B"   # EMERALD = xanh dương chủ đạo (an toàn/thao tác chính)
@@ -76,104 +89,7 @@ DISCLAIMER = ("SHAP chỉ giải thích mức độ đóng góp của các đặ
               "học máy, không phản ánh nguyên nhân nhân quả thực tế ngoài đời và không bảo chứng một "
               "giải pháp can thiệp chắc chắn mang lại thành công.")
 
-# Giao diện theo phạm vi container (đã sửa)
-# Design system Vigilant Core từ frontend/DESIGN.md (đã sửa)
-CUSTOM_CSS = """
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-#MainMenu, footer {display:none}
-/* Không cho tải kết quả cũ khi widget đang khởi động lượt tính mới (đã sửa). */
-.stApp[data-test-script-state="running"] .st-key-workspace [data-testid="stDownloadButton"] {visibility:hidden}
-
-[data-testid="stAppViewContainer"]:has(.st-key-workspace) {background:#F8F9FA}
-.st-key-workspace {font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;color:#1E293B;font-variant-numeric:tabular-nums}
-.st-key-workspace h1,.st-key-workspace h2,.st-key-workspace h3 {color:#0A192F;letter-spacing:-.025em}
-.st-key-masthead {padding:12px 0 24px;border-bottom:1px solid #E2E8F0;margin-bottom:8px}
-.st-key-masthead h1 {font-size:clamp(26px,3vw,40px);font-weight:700;max-width:800px;line-height:1.2}
-.st-key-masthead p {color:#475569;font-size:14px;max-width:720px}
-.st-key-masthead .eyebrow {color:#0284C7;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.st-key-workspace [class*="st-key-card_"] {background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px;box-shadow:0 1px 3px #0a192f08,0 4px 16px -2px #0a192f0a;min-width:0}
-.st-key-workspace [data-testid="stMetricLabel"] {color:#475569;font-size:12px}
-.st-key-workspace [data-testid="stMetricValue"] {color:#0A192F;font-size:clamp(22px,2.5vw,32px);font-weight:700;font-variant-numeric:tabular-nums}
-.st-key-workspace button {border-radius:8px}
-.st-key-workspace button[kind="primary"] {background:#0A192F;color:white;border-color:#0A192F}
-.st-key-workspace button:hover {border-color:#0284C7;box-shadow:0 4px 12px #0a192f14}
-.st-key-workspace button:focus-visible {outline:2px solid #0284C7;outline-offset:2px}
-.st-key-workspace input:focus {border-color:#0284C7;box-shadow:0 0 0 3px #0284c726}
-/* Viền từng trường trong form dự báo (đã sửa) */
-.st-key-card_prediction_form [data-testid="stNumberInputContainer"],
-.st-key-card_prediction_form [data-baseweb="select"] > div {
-    border:1px solid #94A3B8 !important;
-    border-radius:8px;
-    background:#F8FAFC;
-    min-height:44px;
-    transition:border-color .15s,box-shadow .15s;
-}
-.st-key-card_prediction_form [data-testid="stNumberInputContainer"]:hover,
-.st-key-card_prediction_form [data-baseweb="select"] > div:hover {
-    border-color:#475569 !important;
-}
-.st-key-card_prediction_form [data-testid="stNumberInputContainer"]:focus-within,
-.st-key-card_prediction_form [data-baseweb="select"] > div:focus-within {
-    border-color:#0284C7 !important;
-    box-shadow:0 0 0 3px #0284C726;
-    background:#FFFFFF;
-}
-.st-key-card_prediction_form [data-testid="stNumberInputContainer"] input {
-    background:transparent;
-    box-shadow:none;
-}
-.st-key-card_prediction_form [data-testid="stNumberInputContainer"] button {
-    border-left:1px solid #CBD5E1;
-    border-radius:0;
-}
-[data-testid="stSidebar"]:has(.st-key-sidebar_brand) {background:#0D1C32;width:260px}
-[data-testid="stSidebar"]:has(.st-key-sidebar_brand) p,
-[data-testid="stSidebar"]:has(.st-key-sidebar_brand) label,
-[data-testid="stSidebar"]:has(.st-key-sidebar_brand) h2,
-[data-testid="stSidebar"]:has(.st-key-sidebar_brand) [data-testid="stMetricValue"] {color:#ECF1FF}
-.st-key-sidebar_brand {padding:12px 0 24px;border-bottom:1px solid #26374e}
-.st-key-sidebar_brand .brand {color:white;font-size:23px;font-weight:700;letter-spacing:-.04em}
-.st-key-sidebar_brand .tagline {color:#94A3B8;font-size:11px}
-.st-key-sidebar_settings {padding:24px 0}
-.st-key-shap_notice {border:1px solid #FDE68A;border-left:4px solid #F59E0B;border-radius:12px;padding:20px;background:#FFFBEB;color:#92400E}
-.st-key-workspace .pill {display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:9999px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid}
-.st-key-workspace .pill .dot {width:6px;height:6px;border-radius:50%;background:currentColor}
-.st-key-workspace .pill-rose {color:#991B1B;background:#FEF2F2;border-color:#FECACA}
-.st-key-workspace .pill-amber {color:#92400E;background:#FFFBEB;border-color:#FDE68A}
-.st-key-workspace .pill-green {color:#065F46;background:#ECFDF5;border-color:#A7F3D0}
-.st-key-workspace .table-scroll {overflow:auto;max-height:520px}
-.st-key-workspace .decision-table {width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
-.st-key-workspace .decision-table th {background:#F0F3FF;color:#475569;font-size:11px;text-transform:uppercase;padding:16px;position:sticky;top:0}
-.st-key-workspace .decision-table td {padding:16px;border-bottom:1px solid #E2E8F0;white-space:nowrap}
-.st-key-workspace .decision-table tbody tr:hover {background:#F8F9FA}
-@media(max-width:768px) {.st-key-workspace [class*="st-key-card_"] {padding:16px}}
-@media(max-width:1024px) {
- .st-key-workspace [data-testid="stHorizontalBlock"] {flex-wrap:wrap}
- .st-key-workspace [data-testid="stColumn"] {min-width:min(100%,260px)!important;flex:1 1 260px!important}
-}
-/* Menu radio SPA theo template Vigilant Core (đã sửa) */
-.st-key-sidebar_navigation [role="radiogroup"] {gap:6px}
-.st-key-sidebar_navigation [data-testid="stRadio"] label {
-    padding:12px 14px;border-radius:8px;border:1px solid transparent;
-    width:100%;margin:0;transition:background .15s,border-color .15s;
-}
-.st-key-sidebar_navigation [data-testid="stRadio"] label p {
-    color:#B9C7E4;font-size:13px;font-weight:500;
-}
-.st-key-sidebar_navigation [data-testid="stRadio"] label:hover {background:#172C46}
-.st-key-sidebar_navigation [data-testid="stRadio"] label:has(input:checked) {
-    background:#006398;border-color:#0284C7;
-}
-.st-key-sidebar_navigation [data-testid="stRadio"] label:has(input:checked) p {
-    color:#FFFFFF;font-weight:700;
-}
-.st-key-sidebar_navigation [data-testid="stRadio"] label:focus-within {
-    outline:2px solid #5BB8FE;outline-offset:2px;
-}
-</style>
-"""
-st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+apply_theme()
 
 
 # ----------------------------------------------------------------------------
@@ -531,57 +447,6 @@ def style_fig(fig: go.Figure, title: str = "", height: int = 380) -> go.Figure:
     return fig
 
 
-# Giao diện (đã sửa)
-def show_plot(key: str, fig: go.Figure):
-    # Tiêu đề ngoài SVG và bố trí nhãn cho mọi card biểu đồ (đã sửa).
-    chart_title = fig.layout.title.text
-    # Tiêu đề HTML trong card tránh bị cắt bởi viewport SVG Plotly (đã sửa).
-    shap_titles = {
-        "card_chart_4": "Beeswarm – mức độ & xu hướng đóng góp",
-        "card_chart_5": "Waterfall – đóng góp của từng đặc trưng",
-        "card_chart_6": "Tầm quan trọng trung bình |SHAP|",
-    }
-    # Chừa không gian cho nhãn và tiêu đề các biểu đồ SHAP (đã sửa).
-    if key in {"card_chart_4", "card_chart_5", "card_chart_6"}:
-        waterfall = key == "card_chart_5"
-        fig.update_layout(
-            margin=dict(l=240 if waterfall else 150,
-                        r=90 if key == "card_chart_4" else 40, t=90, b=90),
-            height=540 if waterfall else 520,
-        )
-        fig.update_xaxes(automargin=True, title_standoff=24,
-                         tickfont=dict(size=11), title_font=dict(size=12))
-        fig.update_yaxes(automargin=True, tickfont=dict(size=11),
-                         ticklabelstandoff=8)
-        if key == "card_chart_4":
-            fig.update_xaxes(title_text="SHAP value (xác suất RF cơ sở)")
-            fig.update_traces(marker_colorbar=dict(
-                title=dict(text="Giá trị<br>đặc trưng", font=dict(size=11)),
-                tickfont=dict(size=10), x=1.02,
-            ), selector=dict(type="scatter"))
-    with st.container(key=key):
-        if key in shap_titles:
-            st.markdown(f"**{shap_titles[key]}**")
-            if key == "card_chart_5":
-                st.caption("Đỏ: tăng nguy cơ · Xanh: giảm nguy cơ")
-            fig.update_layout(title=None, margin=dict(t=30))
-        else:
-            if chart_title:
-                st.markdown(f"**{chart_title}**")
-            fig.update_layout(title=None, height=max(fig.layout.height or 380, 420))
-            if any(trace.type == "pie" for trace in fig.data):
-                fig.update_layout(margin=dict(l=35, r=35, t=20, b=100),
-                                  legend=dict(y=-0.12))
-                fig.update_traces(textposition="inside", textinfo="percent",
-                                  selector=dict(type="pie"))
-                fig.update_layout(uniformtext=dict(minsize=10, mode="hide"))
-            if any(trace.type == "heatmap" for trace in fig.data):
-                fig.update_layout(height=600, margin=dict(l=150, r=70, t=30, b=170))
-                fig.update_xaxes(tickangle=-55, tickfont=dict(size=10), automargin=True)
-                fig.update_yaxes(tickfont=dict(size=10), automargin=True)
-        st.plotly_chart(fig, use_container_width=True, theme=None, config={"displaylogo": False})
-
-
 def rate_bar(df: pd.DataFrame, col: str, title: str) -> go.Figure:
     g = df.groupby(col)["Exited"].agg(["mean", "count", "sum"]).reset_index()
     g["rate"] = g["mean"] * 100
@@ -596,34 +461,9 @@ def rate_bar(df: pd.DataFrame, col: str, title: str) -> go.Figure:
     return style_fig(fig, title, 340)
 
 
-def pill(tier: str) -> str:
-    cls = {TIER_VERY_HIGH: "pill-rose", TIER_HIGH: "pill-amber", TIER_SAFE: "pill-green"}[tier]
-    return f"<span class='pill {cls}'><span class='dot'></span>{tier}</span>"
-
-
-# ----------------------------------------------------------------------------
-# TAB 1
-# ----------------------------------------------------------------------------
-# Bảng quyết định với status pills và card riêng (mới).
-def show_data_card(key: str, data, **kwargs):
-    with st.container(key=key):
-        if isinstance(data, pd.DataFrame) and "Risk_Tier" in data.columns:
-            page_size = 20
-            pages = max(1, (len(data) + page_size - 1) // page_size)
-            page = st.number_input("Trang dữ liệu", 1, pages, 1, key=f"{key}_page")
-            visible = data.iloc[(page - 1) * page_size:page * page_size]
-            table = visible.to_html(index=False, escape=True, classes="decision-table", border=0)
-            for tier in (TIER_VERY_HIGH, TIER_HIGH, TIER_SAFE):
-                table = table.replace(f"<td>{tier}</td>", f"<td>{pill(tier)}</td>")
-            st.markdown(f'<div class="table-scroll">{table}</div>', unsafe_allow_html=True)
-            st.caption(f"{len(data):,} khách hàng · {page_size} dòng mỗi trang")
-        else:
-            st.dataframe(data, **kwargs)
-
-
 # Giao diện (đã sửa)
+@st.cache_data(show_spinner=False, max_entries=2)
 def render_tab_dashboard(df: pd.DataFrame):
-    st.subheader("Executive Dashboard")
     total = len(df)
     churned = int(df["Exited"].sum())
     churn_rate = churned / total * 100
@@ -631,16 +471,16 @@ def render_tab_dashboard(df: pd.DataFrame):
     churn_bal = df.loc[df["Exited"] == 1, "Balance"].sum()
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.container(key="card_metric_373").metric("Tổng số khách hàng", f"{total:,}")
-    c2.container(key="card_metric_374").metric("Tỷ lệ rời bỏ", f"{churn_rate:.2f}%", f"{churned:,} khách hàng", delta_color="off")
-    c3.container(key="card_metric_375").metric("Tổng số dư", f"{total_bal/1e6:,.1f} triệu")
-    c4.container(key="card_metric_376").metric("Số dư của KH rời bỏ", f"{churn_bal/1e6:,.1f} triệu",
+    metric_card(c1, "card_metric_373", "Tổng số khách hàng", f"{total:,}")
+    metric_card(c2, "card_metric_374", "Tỷ lệ rời bỏ", f"{churn_rate:.2f}%", f"{churned:,} khách hàng", delta_color="off")
+    metric_card(c3, "card_metric_375", "Tổng số dư", f"{total_bal/1e6:,.1f} triệu")
+    metric_card(c4, "card_metric_376", "Số dư của KH rời bỏ", f"{churn_bal/1e6:,.1f} triệu",
               f"{churn_bal/total_bal*100:.1f}% tổng số dư", delta_color="off")
     c5, c6, c7, c8 = st.columns(4)
-    c5.container(key="card_metric_379").metric("Số dư trung bình", f"{df['Balance'].mean():,.0f}")
-    c6.container(key="card_metric_380").metric("Tuổi trung bình", f"{df['Age'].mean():.1f}")
-    c7.container(key="card_metric_381").metric("Tỷ lệ thành viên tích cực", f"{df['IsActiveMember'].mean()*100:.1f}%")
-    c8.container(key="card_metric_382").metric("Điểm tín dụng TB", f"{df['CreditScore'].mean():.0f}")
+    metric_card(c5, "card_metric_379", "Số dư trung bình", f"{df['Balance'].mean():,.0f}")
+    metric_card(c6, "card_metric_380", "Tuổi trung bình", f"{df['Age'].mean():.1f}")
+    metric_card(c7, "card_metric_381", "Tỷ lệ thành viên tích cực", f"{df['IsActiveMember'].mean()*100:.1f}%")
+    metric_card(c8, "card_metric_382", "Điểm tín dụng TB", f"{df['CreditScore'].mean():.0f}")
 
     st.write("")
     status_map = {0: "Không rời bỏ", 1: "Rời bỏ"}
@@ -701,14 +541,8 @@ def render_tab_dashboard(df: pd.DataFrame):
 # ----------------------------------------------------------------------------
 # Giao diện (đã sửa)
 def render_tab_prediction(pipeline, threshold: float):
-    st.subheader("Churn Prediction")
     vh = very_high_cutoff(threshold)
-    st.markdown(
-        f"<div class='risk-card'><div class='lbl'>Ngưỡng phân tầng (optimal threshold = {threshold:.4f})</div>"
-        f"{pill(TIER_SAFE)} &nbsp;p &lt; {threshold:.4f} &nbsp;&nbsp; "
-        f"{pill(TIER_HIGH)} &nbsp;{threshold:.4f} ≤ p &lt; {vh:.4f} &nbsp;&nbsp; "
-        f"{pill(TIER_VERY_HIGH)} &nbsp;p ≥ {vh:.4f}</div>", unsafe_allow_html=True)
-    st.write("")
+    risk_legend(threshold, vh)
 
     mode = st.radio("Chế độ dự báo", ["Từng khách hàng (nhập form)", "Hàng loạt (tải file CSV)"],
                     horizontal=True)
@@ -736,9 +570,8 @@ def render_tab_prediction(pipeline, threshold: float):
                 p = float(predict_proba_df(pipeline, row)[0])
                 tier = str(classify_risk(np.array([p]), threshold, vh)[0])
                 m1, m2 = st.columns(2)
-                m1.container(key="card_metric_477").metric("Xác suất rời bỏ (predict_proba)", f"{p*100:.2f}%")
-                m2.markdown(f"<div class='risk-card'><div class='lbl'>Phân tầng rủi ro</div>{pill(tier)}</div>",
-                            unsafe_allow_html=True)
+                metric_card(m1, "card_metric_477", "Xác suất rời bỏ (predict_proba)", f"{p*100:.2f}%")
+                risk_result(m2, tier)
                 gauge = go.Figure(go.Indicator(
                     mode="gauge+number", value=p * 100, number=dict(suffix="%", font=dict(color=NAVY)),
                     gauge=dict(axis=dict(range=[0, 100]), bar=dict(color=NAVY, thickness=0.25),
@@ -750,7 +583,7 @@ def render_tab_prediction(pipeline, threshold: float):
                 if tier == TIER_SAFE:
                     st.success("Khách hàng ở mức an toàn, chưa cần can thiệp ưu tiên.")
                 else:
-                    st.warning("Khách hàng thuộc nhóm nguy cơ - nên đưa vào danh sách chăm sóc (Budget Optimization).")
+                    st.warning("Khách hàng thuộc nhóm nguy cơ - nên đưa vào danh sách chăm sóc (Tối ưu ngân sách).")
             except Exception as e:
                 st.error(f"Không thể dự báo: {e}")
     else:
@@ -782,10 +615,10 @@ def render_tab_prediction(pipeline, threshold: float):
                 out["Risk_Tier"] = classify_risk(prob, threshold, vh)
                 counts = out["Risk_Tier"].value_counts()
                 c1, c2, c3, c4 = st.columns(4)
-                c1.container(key="card_metric_523").metric("Tổng số KH", f"{len(out):,}")
-                c2.container(key="card_metric_524").metric(TIER_VERY_HIGH, int(counts.get(TIER_VERY_HIGH, 0)))
-                c3.container(key="card_metric_525").metric(TIER_HIGH, int(counts.get(TIER_HIGH, 0)))
-                c4.container(key="card_metric_526").metric(TIER_SAFE, int(counts.get(TIER_SAFE, 0)))
+                metric_card(c1, "card_metric_523", "Tổng số KH", f"{len(out):,}")
+                metric_card(c2, "card_metric_524", TIER_VERY_HIGH, int(counts.get(TIER_VERY_HIGH, 0)))
+                metric_card(c3, "card_metric_525", TIER_HIGH, int(counts.get(TIER_HIGH, 0)))
+                metric_card(c4, "card_metric_526", TIER_SAFE, int(counts.get(TIER_SAFE, 0)))
                 order = [TIER_VERY_HIGH, TIER_HIGH, TIER_SAFE]
                 cl, cr = st.columns([1, 2])
                 with cl:
@@ -813,7 +646,6 @@ def render_tab_prediction(pipeline, threshold: float):
 # ----------------------------------------------------------------------------
 # Giao diện (đã sửa)
 def render_tab_budget(pop: pd.DataFrame):
-    st.subheader("Budget Optimization")
     if pop.empty:
         st.warning("Không có khách hàng trong phạm vi đã chọn.")
         return
@@ -842,10 +674,10 @@ def render_tab_budget(pop: pd.DataFrame):
     spent = int(res["Chi_phi_VND"].sum())
     n_treated = int((res["Phuong_an"] != "None").sum())
     c1, c2, c3, c4 = st.columns(4)
-    c1.container(key="card_metric_577").metric("Giá trị kỳ vọng (điểm proxy)", f"{z:,.2f}")
-    c2.container(key="card_metric_578").metric("Chi phí thực tế (VNĐ)", fmt_vnd(spent))
-    c3.container(key="card_metric_579").metric("Ngân sách sử dụng", f"{spent/budget*100 if budget else 0:.1f}%")
-    c4.container(key="card_metric_580").metric("KH được chăm sóc", f"{n_treated:,} / {len(res):,}")
+    metric_card(c1, "card_metric_577", "Giá trị kỳ vọng (điểm proxy)", f"{z:,.2f}")
+    metric_card(c2, "card_metric_578", "Chi phí thực tế (VNĐ)", fmt_vnd(spent))
+    metric_card(c3, "card_metric_579", "Ngân sách sử dụng", f"{spent/budget*100 if budget else 0:.1f}%")
+    metric_card(c4, "card_metric_580", "KH được chăm sóc", f"{n_treated:,} / {len(res):,}")
     st.write("")
 
     labels = ACTION_NAMES + ["None"]
@@ -902,7 +734,6 @@ def render_tab_budget(pop: pd.DataFrame):
 # ----------------------------------------------------------------------------
 # Giao diện (đã sửa)
 def render_tab_scenarios(pop: pd.DataFrame):
-    st.subheader("Scenario Comparison")
     if pop.empty:
         st.warning("Không có khách hàng trong phạm vi đã chọn.")
         return
@@ -1008,7 +839,6 @@ def shap_waterfall(values_row: np.ndarray, data_row: np.ndarray, names: list, ba
 
 # Giao diện (đã sửa)
 def render_tab_shap(pipeline):
-    st.subheader("Explainable AI (SHAP)")
     st.container(key="shap_notice").markdown(f"**Giới hạn diễn giải SHAP**  \n{DISCLAIMER}")
     st.caption("SHAP giải thích xác suất lớp 1 của RF cơ sở; không trực tiếp giải thích xác suất sau sigmoid. Mẫu thuộc Test; không chứng minh nhân quả.")
     if not SHAP_OK:
@@ -1051,27 +881,9 @@ def render_tab_shap(pipeline):
 # ----------------------------------------------------------------------------
 # MAIN
 # ----------------------------------------------------------------------------
-# Giao diện (đã sửa)
 def main():
-    # Sidebar và tiêu đề theo template Vigilant Core (đã sửa).
-    with st.sidebar:
-        st.container(key="sidebar_brand").markdown(
-            "<div class='brand'>Vigilant Core</div><div class='tagline'>Retention AI & Decision Support</div>",
-            unsafe_allow_html=True)
-        # Điều hướng một phân hệ tại mỗi lần chạy (đã sửa).
-        with st.container(key="sidebar_navigation"):
-            selected_page = st.radio(
-                "Phân hệ",
-                ["Executive Dashboard", "Churn Prediction", "Budget Optimization",
-                 "Scenario Comparison", "Explainable AI (SHAP)"],
-                key="active_page",
-                label_visibility="collapsed",
-            )
-    st.container(key="masthead").markdown(
-        "<div class='hero'><div class='eyebrow'>Strategic Portfolio Analytics</div><h1>Executive Retention &amp; Decision Intelligence</h1>"
-        "<p>Churn Prediction khách hàng &amp; tối ưu hóa ngân sách chăm sóc "
-        "· Random Forest sigmoid · ILP (HiGHS) · SHAP</p></div>", unsafe_allow_html=True)
-    st.info("Nguyên mẫu DSS phục vụ thực nghiệm; đề xuất dựa trên giả định mô phỏng.")
+    selected_page = sidebar_navigation()
+    page_header(selected_page)
 
     # Nạp tài nguyên
     try:
@@ -1096,25 +908,30 @@ def main():
         st.caption("V: điểm proxy; E: Beta mô phỏng 30 seed. Chưa kiểm chứng can thiệp thực địa. Calibration750 và selection750 tách nhau trong Validation.")
 
     scope = "test" if scope_label.startswith("Tập Test") else "all"
-    try:
-        pop = build_population(scope)
-    except Exception as e:
-        st.error(f"Lỗi xây dựng tập khách hàng nguy cơ: {e}")
-        st.code(traceback.format_exc())
-        pop = pd.DataFrame()
-    st.sidebar.container(key="sidebar_population").metric("KH trong phạm vi tối ưu", f"{len(pop):,}")
+    # Prediction/dashboard/SHAP do not need 10,000 allocation scores or E draws.
+    population_size = len(canonical_split()[2]) if scope == "test" else len(df)
+    st.sidebar.container(key="sidebar_population").metric("KH trong phạm vi tối ưu", f"{population_size:,}")
+    pop = pd.DataFrame()
+    if selected_page in {"Tối ưu ngân sách", "So sánh kịch bản"}:
+        try:
+            pop = build_population(scope)
+        except Exception as e:
+            st.error(f"Lỗi xây dựng tập khách hàng nguy cơ: {e}")
+            st.code(traceback.format_exc())
 
     # Chỉ dựng giao diện của phân hệ đang chọn (đã sửa).
-    if selected_page == "Executive Dashboard":
+    if selected_page == "Bảng điều khiển tổng quan":
         render_tab_dashboard(df)
-    elif selected_page == "Churn Prediction":
+    elif selected_page == "Dự báo khách hàng rời bỏ":
         render_tab_prediction(pipeline, threshold)
-    elif selected_page == "Budget Optimization":
+    elif selected_page == "Tối ưu ngân sách":
         render_tab_budget(pop)
-    elif selected_page == "Scenario Comparison":
+    elif selected_page == "So sánh kịch bản":
         render_tab_scenarios(pop)
     else:
         render_tab_shap(pipeline)
+
+    remember_page_scroll(selected_page)
 
 
 # Khung ứng dụng (đã sửa)

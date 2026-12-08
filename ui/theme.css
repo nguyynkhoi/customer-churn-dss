@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+#MainMenu, footer {display:none}
+/* Không cho tải kết quả cũ khi widget đang khởi động lượt tính mới (đã sửa). */
+.stApp[data-test-script-state="running"] .st-key-workspace [data-testid="stDownloadButton"] {visibility:hidden}
+
+[data-testid="stAppViewContainer"]:has(.st-key-workspace) {background:#F8F9FA}
+.st-key-workspace {font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;color:#1E293B;font-variant-numeric:tabular-nums}
+.st-key-workspace h1,.st-key-workspace h2,.st-key-workspace h3 {color:#0A192F;letter-spacing:-.025em}
+.st-key-masthead {padding:12px 0 24px;border-bottom:1px solid #E2E8F0;margin-bottom:8px}
+.st-key-masthead h1 {font-size:clamp(26px,3vw,40px);font-weight:700;max-width:800px;line-height:1.2}
+.st-key-masthead p {color:#475569;font-size:14px;max-width:720px}
+.st-key-workspace [class*="st-key-card_"] {background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px;box-shadow:0 1px 3px #0a192f08,0 4px 16px -2px #0a192f0a;min-width:0}
+.st-key-workspace [data-testid="stMetricLabel"] {color:#475569;font-size:12px}
+.st-key-workspace [data-testid="stMetricValue"] {color:#0A192F;font-size:clamp(22px,2.5vw,32px);font-weight:700;font-variant-numeric:tabular-nums}
+.st-key-workspace button {border-radius:8px}
+.st-key-workspace button[kind="primary"] {background:#0A192F;color:white;border-color:#0A192F}
+.st-key-workspace button:hover {border-color:#0284C7;box-shadow:0 4px 12px #0a192f14}
+.st-key-workspace button:focus-visible {outline:2px solid #0284C7;outline-offset:2px}
+.st-key-workspace input:focus {border-color:#0284C7;box-shadow:0 0 0 3px #0284c726}
+/* Viền từng trường trong form dự báo (đã sửa) */
+.st-key-card_prediction_form [data-testid="stNumberInputContainer"],
+.st-key-card_prediction_form [data-baseweb="select"] > div {
+    border:1px solid #94A3B8 !important;
+    border-radius:8px;
+    background:#F8FAFC;
+    min-height:44px;
+    transition:border-color .15s,box-shadow .15s;
+}
+.st-key-card_prediction_form [data-testid="stNumberInputContainer"]:hover,
+.st-key-card_prediction_form [data-baseweb="select"] > div:hover {
+    border-color:#475569 !important;
+}
+.st-key-card_prediction_form [data-testid="stNumberInputContainer"]:focus-within,
+.st-key-card_prediction_form [data-baseweb="select"] > div:focus-within {
+    border-color:#0284C7 !important;
+    box-shadow:0 0 0 3px #0284C726;
+    background:#FFFFFF;
+}
+.st-key-card_prediction_form [data-testid="stNumberInputContainer"] input {
+    background:transparent;
+    box-shadow:none;
+}
+.st-key-card_prediction_form [data-testid="stNumberInputContainer"] button {
+    border-left:1px solid #CBD5E1;
+    border-radius:0;
+}
+[data-testid="stSidebar"]:has(.st-key-sidebar_brand) {background:#0D1C32;width:260px}
+[data-testid="stSidebar"]:has(.st-key-sidebar_brand) p,
+[data-testid="stSidebar"]:has(.st-key-sidebar_brand) label,
+[data-testid="stSidebar"]:has(.st-key-sidebar_brand) h2,
+[data-testid="stSidebar"]:has(.st-key-sidebar_brand) [data-testid="stMetricValue"] {color:#ECF1FF}
+.st-key-sidebar_brand {padding:12px 0 24px;border-bottom:1px solid #26374e}
+.st-key-sidebar_brand .brand {color:white;font-size:23px;font-weight:700;letter-spacing:-.04em}
+.st-key-sidebar_brand .tagline {color:#94A3B8;font-size:11px}
+.st-key-sidebar_settings {padding:24px 0}
+.st-key-shap_notice {border:1px solid #FDE68A;border-left:4px solid #F59E0B;border-radius:12px;padding:20px;background:#FFFBEB;color:#92400E}
+.st-key-workspace .pill {display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:9999px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid}
+.st-key-workspace .pill .dot {width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-key-workspace .pill-rose {color:#991B1B;background:#FEF2F2;border-color:#FECACA}
+.st-key-workspace .pill-amber {color:#92400E;background:#FFFBEB;border-color:#FDE68A}
+.st-key-workspace .pill-green {color:#065F46;background:#ECFDF5;border-color:#A7F3D0}
+.st-key-workspace .table-scroll {overflow:auto;max-height:520px}
+.st-key-workspace .decision-table {width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+.st-key-workspace .decision-table th {background:#F0F3FF;color:#475569;font-size:11px;text-transform:uppercase;padding:16px;position:sticky;top:0}
+.st-key-workspace .decision-table td {padding:16px;border-bottom:1px solid #E2E8F0;white-space:nowrap}
+.st-key-workspace .decision-table tbody tr:hover {background:#F8F9FA}
+@media(max-width:768px) {.st-key-workspace [class*="st-key-card_"] {padding:16px}}
+@media(max-width:1024px) {
+ .st-key-workspace [data-testid="stHorizontalBlock"] {flex-wrap:wrap}
+ .st-key-workspace [data-testid="stColumn"] {min-width:min(100%,260px)!important;flex:1 1 260px!important}
+}
+/* Menu radio SPA theo template Vigilant Core (đã sửa) */
+.st-key-sidebar_navigation [role="radiogroup"] {gap:6px}
+.st-key-sidebar_navigation [data-testid="stRadio"] label {
+    padding:12px 14px;border-radius:8px;border:1px solid transparent;
+    width:100%;margin:0;transition:background .15s,border-color .15s;
+}
+.st-key-sidebar_navigation [data-testid="stRadio"] label p {
+    color:#B9C7E4;font-size:13px;font-weight:500;
+}
+.st-key-sidebar_navigation [data-testid="stRadio"] label:hover {background:#172C46}
+.st-key-sidebar_navigation [data-testid="stRadio"] label:has(input:checked) {
+    background:#006398;border-color:#0284C7;
+}
+.st-key-sidebar_navigation [data-testid="stRadio"] label:has(input:checked) p {
+    color:#FFFFFF;font-weight:700;
+}
+.st-key-sidebar_navigation [data-testid="stRadio"] label:focus-within {
+    outline:2px solid #5BB8FE;outline-offset:2px;
+}
+/* Keep section titles, KPI labels and risk ranges readable at narrow widths. */
+.st-key-masthead h1 {margin:0}
+.st-key-masthead p {margin:.5rem 0 0}
+.st-key-workspace [data-testid="stMetricLabel"] p {white-space:normal;overflow-wrap:anywhere}
+.st-key-workspace .risk-legend {display:flex;flex-wrap:wrap;gap:.75rem 1.25rem}
+.st-key-workspace .risk-range {display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem}
+.st-key-workspace .table-scroll:focus-visible {outline:2px solid #0284C7;outline-offset:2px}
